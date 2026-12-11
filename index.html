@@ -845,12 +845,13 @@
           </address>
         </div>
 
-        <form class="form card reveal" id="contactForm" action="https://formsubmit.co/kevinjameskenyon@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="New quote request from Smash Engineering website" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://smash-engineering.onrender.com/?sent=1#contact" />
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <form class="form card reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Web3Forms access key (safe to be public). Get yours free at https://web3forms.com -->
+          <input type="hidden" name="access_key" value="b1e86167-af5d-4a61-8b11-52970d386c4a" />
+          <input type="hidden" name="subject" value="New quote request from Smash Engineering website" />
+          <input type="hidden" name="from_name" value="Smash Engineering Website" />
+          <input type="hidden" name="redirect" value="https://smash-engineering.onrender.com/?sent=1#contact" />
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form__row">
             <label>Full name *<input type="text" name="Name" autocomplete="name" required /></label>
             <label>Company<input type="text" name="Company" autocomplete="organization" /></label>

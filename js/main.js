@@ -113,36 +113,30 @@ function initCounters() {
 }
 
 /* ==================== CONTACT FORM ==================== */
-/* Quote requests are emailed to RECIPIENT through FormSubmit (formsubmit.co).
-   ONE-TIME SETUP: the very first message triggers an activation email to
-   RECIPIENT. Click "Activate Form" in that email. After that every quote
-   request is delivered. (Check the Spam folder if it does not arrive.)
-
-   How sending works:
-   1. The script sends the form in the background and shows a thank-you.
-   2. If the background send is blocked for any reason, the form falls back
-      to a normal submission: FormSubmit receives it and returns the visitor
-      to this page (?sent=1), where the thank-you message is shown. */
-const RECIPIENT = "kevinjameskenyon@gmail.com";
+/* Quote requests are emailed through Web3Forms (web3forms.com) to the email
+   address that owns the access key in index.html (kevinjameskenyon@gmail.com).
+   To change the receiving email, create a new access key for the new address
+   and paste it into the access_key field in index.html. */
+const CONTACT_EMAIL = "kevinjameskenyon@gmail.com";
+const CONTACT_PHONE = "(929) 992-9293";
 
 function initForm() {
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
   if (!form) return;
   const btn = form.querySelector("button[type=submit]");
-
   const show = (type, text) => { status.className = "form__status " + type; status.textContent = text; };
+  const THANKS = "Thank you! Your request has been sent. We'll reply within one business day.";
 
-  // Coming back from a normal (fallback) submission
-  const params = new URLSearchParams(location.search);
-  if (params.get("sent") === "1") {
-    show("ok", "Thank you! Your request has been sent. We'll reply within one business day.");
+  // Returning from a normal (non-JavaScript) submission
+  if (new URLSearchParams(location.search).get("sent") === "1") {
+    show("ok", THANKS);
     history.replaceState(null, "", location.pathname + "#contact");
   }
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (form.elements._honey && form.elements._honey.value) return; // spam bot
+    if (form.elements.botcheck && form.elements.botcheck.checked) return; // spam bot
 
     let valid = true;
     form.querySelectorAll("[required]").forEach(f => {
@@ -152,43 +146,42 @@ function initForm() {
     });
     if (!valid) return show("err", "Please fill in the required fields.");
 
-    // Personalised subject line, e.g. "New quote request: John Smith (Texas)"
-    form.elements._subject.value = "New quote request: " + form.elements.Name.value.trim() +
+    if (form.elements.access_key.value.startsWith("YOUR_")) {
+      return show("err", "The form is not connected yet: add your Web3Forms access key in index.html.");
+    }
+
+    // Personalised subject, e.g. "New quote request: John Smith (Texas)"
+    form.elements.subject.value = "New quote request: " + form.elements.Name.value.trim() +
       " (" + form.elements["Project state"].value + ")";
 
     const data = Object.fromEntries(new FormData(form));
-    delete data._honey;
-    delete data._next;
+    delete data.redirect;
+    delete data.botcheck;
 
     btn.disabled = true;
     btn.textContent = "Sending…";
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + RECIPIENT, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data)
       });
       const out = await res.json().catch(() => ({}));
-      const msg = String(out.message || "");
-
-      if (String(out.success) === "true") {
-        show("ok", "Thank you! Your request has been sent. We'll reply within one business day.");
+      if (res.ok && out.success) {
+        show("ok", THANKS);
         form.reset();
-      } else if (/activat/i.test(msg)) {
-        // First use: FormSubmit has emailed an activation link to RECIPIENT
-        show("err", "This form is waiting for one-time activation. The site owner has been sent an activation email. Please try again shortly, or email " + RECIPIENT + ".");
-        console.warn("FormSubmit:", msg);
       } else {
-        throw new Error(msg || "HTTP " + res.status);
+        console.warn("Web3Forms:", res.status, out.message);
+        show("err", "Sorry, the message could not be sent (" + (out.message || "error " + res.status) +
+          "). Please email " + CONTACT_EMAIL + " or call " + CONTACT_PHONE + ".");
       }
     } catch (err) {
-      // Background send failed: submit the form the normal way instead
+      // Network or browser blocked the background request: submit the normal way
       console.warn("Background send failed, using normal submission:", err.message);
-      form.dataset.leaving = "1";
       HTMLFormElement.prototype.submit.call(form);
-      return;
     } finally {
-      if (!form.dataset.leaving) { btn.disabled = false; btn.textContent = "Send Message"; }
+      btn.disabled = false;
+      btn.textContent = "Send Message";
     }
   });
 

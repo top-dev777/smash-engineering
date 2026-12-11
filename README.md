@@ -30,14 +30,13 @@ All text is written directly in `index.html`, so Google and Bing can read it:
 7. Test the page with Google's Rich Results Test (search.google.com/test/rich-results) and PageSpeed Insights (pagespeed.web.dev).
 
 ## Contact form (sends to kevinjameskenyon@gmail.com)
-Quote requests are emailed through FormSubmit (formsubmit.co), a free service for static websites. No account is needed.
-1. Open the live site and send one test message from the form.
-2. FormSubmit sends an **activation email** to kevinjameskenyon@gmail.com. Click **Activate Form** in it. Check your Spam folder if it doesn't arrive.
-3. From then on, every quote request arrives as an email with all the fields in a table. Click Reply to answer the client directly.
+Quote requests are emailed through Web3Forms (web3forms.com). The free plan allows 250 submissions a month and needs no account.
+1. Go to web3forms.com, enter kevinjameskenyon@gmail.com under "Create your Access Key", and submit.
+2. Copy the access key from the email Web3Forms sends you.
+3. In `index.html`, find `YOUR_WEB3FORMS_ACCESS_KEY` and replace it with your key. The key is safe to be public.
+4. Upload the updated `index.html` to GitHub. Render redeploys automatically.
 
-Optional: the activation email also gives you a random alias string. If you replace the email address in `RECIPIENT` (in `js/main.js`) with that alias, your email address won't appear in the site's code.
-
-To change the receiving address, edit `RECIPIENT` in `js/main.js` and the `action` address of the form in `index.html`.
+Each quote request arrives as an email with all the fields. Click Reply to answer the client directly.
 
 ## Team photos
 The team avatars are illustrations (public-domain "Notionists" style), used as placeholders. To use a real headshot, put a square photo in `assets/team/` (for example `kevin-kenyon.jpg`) and change that member's `<img src="...">` in `index.html`.
