@@ -21,7 +21,7 @@ All text is written directly in `index.html`, so Google and Bing can read it:
 - **FAQ:** if you change a question or answer, change it in both the FAQ section and the `FAQPage` structured data at the top.
 
 ## SEO checklist before launch
-1. Replace `https://www.smashengineering.com/` with your real domain everywhere. Check `index.html` (canonical, og:url, og:image, structured data), `robots.txt` and `sitemap.xml`.
+1. The site address is set to `https://smash-engineering.onrender.com/`. If you buy a custom domain later, replace it everywhere in `index.html`, `robots.txt` and `sitemap.xml`.
 2. Replace the placeholder stats, team names and project details with real ones, both in the page and in the structured data.
 3. Add real project photos with descriptive `alt` text, for example `alt="Structural steel framing for warehouse expansion in Columbus, Ohio"`.
 4. Use HTTPS. Most hosts provide it for free.
@@ -31,13 +31,13 @@ All text is written directly in `index.html`, so Google and Bing can read it:
 
 ## Contact form (sends to kevinjameskenyon@gmail.com)
 Quote requests are emailed through FormSubmit (formsubmit.co), a free service for static websites. No account is needed.
-1. Upload the site, open it, and send one test message from the form.
+1. Open the live site and send one test message from the form.
 2. FormSubmit sends an **activation email** to kevinjameskenyon@gmail.com. Click **Activate Form** in it. Check your Spam folder if it doesn't arrive.
 3. From then on, every quote request arrives as an email with all the fields in a table. Click Reply to answer the client directly.
 
 Optional: the activation email also gives you a random alias string. If you replace the email address in `RECIPIENT` (in `js/main.js`) with that alias, your email address won't appear in the site's code.
 
-To change the receiving address, edit `RECIPIENT` in `js/main.js`.
+To change the receiving address, edit `RECIPIENT` in `js/main.js` and the `action` address of the form in `index.html`.
 
 ## Team photos
 The team avatars are illustrations (public-domain "Notionists" style), used as placeholders. To use a real headshot, put a square photo in `assets/team/` (for example `kevin-kenyon.jpg`) and change that member's `<img src="...">` in `index.html`.

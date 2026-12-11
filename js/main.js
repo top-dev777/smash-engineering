@@ -113,21 +113,36 @@ function initCounters() {
 }
 
 /* ==================== CONTACT FORM ==================== */
+/* Quote requests are emailed to RECIPIENT through FormSubmit (formsubmit.co).
+   ONE-TIME SETUP: the very first message triggers an activation email to
+   RECIPIENT. Click "Activate Form" in that email. After that every quote
+   request is delivered. (Check the Spam folder if it does not arrive.)
+
+   How sending works:
+   1. The script sends the form in the background and shows a thank-you.
+   2. If the background send is blocked for any reason, the form falls back
+      to a normal submission: FormSubmit receives it and returns the visitor
+      to this page (?sent=1), where the thank-you message is shown. */
+const RECIPIENT = "kevinjameskenyon@gmail.com";
+
 function initForm() {
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
   if (!form) return;
+  const btn = form.querySelector("button[type=submit]");
 
-  /* Quote requests are emailed to this address through FormSubmit (formsubmit.co),
-     a free service for static websites. The first time the form is used,
-     FormSubmit sends an activation email to this address: click "Activate Form"
-     in that email once, and every message after that is delivered. */
-  const RECIPIENT = "kevinjameskenyon@gmail.com";
-  const ENDPOINT = "https://formsubmit.co/ajax/" + RECIPIENT;
+  const show = (type, text) => { status.className = "form__status " + type; status.textContent = text; };
+
+  // Coming back from a normal (fallback) submission
+  const params = new URLSearchParams(location.search);
+  if (params.get("sent") === "1") {
+    show("ok", "Thank you! Your request has been sent. We'll reply within one business day.");
+    history.replaceState(null, "", location.pathname + "#contact");
+  }
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (form._honey && form._honey.value) return; // spam bot filled the hidden field
+    if (form.elements._honey && form.elements._honey.value) return; // spam bot
 
     let valid = true;
     form.querySelectorAll("[required]").forEach(f => {
@@ -135,48 +150,45 @@ function initForm() {
       f.classList.toggle("invalid", bad);
       if (bad) valid = false;
     });
-    if (!valid) {
-      status.className = "form__status err";
-      status.textContent = "Please fill in the required fields.";
-      return;
-    }
+    if (!valid) return show("err", "Please fill in the required fields.");
 
-    // Build a clean email: readable labels and the full state name
-    const stateSel = form.elements.state;
-    const data = {
-      "Name": form.elements.name.value.trim(),
-      "Company": form.elements.company.value.trim() || "-",
-      "email": form.elements.email.value.trim(),          // also used as the reply-to address
-      "Phone": form.elements.phone.value.trim() || "-",
-      "Project state": stateSel.options[stateSel.selectedIndex].text,
-      "Service needed": form.elements.service.value,
-      "Project details": form.elements.message.value.trim(),
-      "_subject": "New quote request: " + form.elements.name.value.trim() + " (" + stateSel.options[stateSel.selectedIndex].text + ")",
-      "_template": "table",
-      "_captcha": "false"
-    };
+    // Personalised subject line, e.g. "New quote request: John Smith (Texas)"
+    form.elements._subject.value = "New quote request: " + form.elements.Name.value.trim() +
+      " (" + form.elements["Project state"].value + ")";
 
-    const btn = form.querySelector("button[type=submit]");
+    const data = Object.fromEntries(new FormData(form));
+    delete data._honey;
+    delete data._next;
+
     btn.disabled = true;
     btn.textContent = "Sending…";
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch("https://formsubmit.co/ajax/" + RECIPIENT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data)
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "send failed");
-      status.className = "form__status ok";
-      status.textContent = "Thank you! Your request has been sent. We'll reply within one business day.";
-      form.reset();
+      const msg = String(out.message || "");
+
+      if (String(out.success) === "true") {
+        show("ok", "Thank you! Your request has been sent. We'll reply within one business day.");
+        form.reset();
+      } else if (/activat/i.test(msg)) {
+        // First use: FormSubmit has emailed an activation link to RECIPIENT
+        show("err", "This form is waiting for one-time activation. The site owner has been sent an activation email. Please try again shortly, or email " + RECIPIENT + ".");
+        console.warn("FormSubmit:", msg);
+      } else {
+        throw new Error(msg || "HTTP " + res.status);
+      }
     } catch (err) {
-      status.className = "form__status err";
-      status.textContent = "Sorry, the message could not be sent. Please email us at " + RECIPIENT + " or call (929) 992-9293.";
-      console.warn("Form error:", err.message);
+      // Background send failed: submit the form the normal way instead
+      console.warn("Background send failed, using normal submission:", err.message);
+      form.dataset.leaving = "1";
+      HTMLFormElement.prototype.submit.call(form);
+      return;
     } finally {
-      btn.disabled = false;
-      btn.textContent = "Send Message";
+      if (!form.dataset.leaving) { btn.disabled = false; btn.textContent = "Send Message"; }
     }
   });
 
