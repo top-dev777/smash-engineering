@@ -40,3 +40,10 @@ Each quote request arrives as an email with all the fields. Click Reply to answe
 
 ## Team photos
 The team avatars are illustrations (public-domain "Notionists" style), used as placeholders. To use a real headshot, put a square photo in `assets/team/` (for example `kevin-kenyon.jpg`) and change that member's `<img src="...">` in `index.html`.
+
+## Notify Bing instantly (IndexNow)
+The file `760a5792d6344338a02d0f0ba8cc33ff.txt` proves you own the site. After every update you upload, open this link once in your browser:
+
+https://api.indexnow.org/indexnow?url=https://smash-engineering.onrender.com/&key=760a5792d6344338a02d0f0ba8cc33ff
+
+A blank page or "200/202" means Bing (and Yandex) received the notice.
