@@ -39,7 +39,9 @@ Quote requests are emailed through Web3Forms (web3forms.com). The free plan allo
 Each quote request arrives as an email with all the fields. Click Reply to answer the client directly.
 
 ## Team photos
-The team avatars are illustrations (public-domain "Notionists" style), used as placeholders. To use a real headshot, put a square photo in `assets/team/` (for example `kevin-kenyon.jpg`) and change that member's `<img src="...">` in `index.html`.
+Headshots are in `assets/team/`, cropped to 320×320 WebP. To add or replace a person:
+1. Put a square photo in `assets/team/`, for example `sarah.webp`.
+2. In `index.html`, copy a team `<article>` block and change the photo, name, role and license line.
 
 ## Notify Bing instantly (IndexNow)
 The file `760a5792d6344338a02d0f0ba8cc33ff.txt` proves you own the site. After every update you upload, open this link once in your browser:
