@@ -19,7 +19,7 @@ A one-page website in plain HTML, CSS and JavaScript. It needs no build step. To
 | Service Areas | `/service-areas/` |
 | Glossary | `/glossary/` |
 
-Each page is a folder that contains an `index.html`, so web addresses stay clean (for example `smash-engineering.onrender.com/residential/`).
+Each page is a folder that contains an `index.html`, so web addresses stay clean (for example `smash-engineering.com/residential/`).
 
 **Previewing on your computer:** links between pages open folders rather than pages when you double-click files. To preview the full site locally, open a terminal in this folder and run `python -m http.server`, then visit http://localhost:8000. On Render everything works automatically.
 
@@ -43,7 +43,7 @@ All text is written directly in `index.html`, so Google and Bing can read it:
 - **FAQ:** if you change a question or answer, change it in both the FAQ section and the `FAQPage` structured data at the top.
 
 ## SEO checklist before launch
-1. The site address is set to `https://smash-engineering.onrender.com/`. If you buy a custom domain later, replace it everywhere in `index.html`, `robots.txt` and `sitemap.xml`.
+1. The site address is `https://smash-engineering.com/` (domain registered at Namecheap, hosted on Render). The old `smash-engineering.onrender.com` address still works; every page tells search engines that the `.com` address is the main one.
 2. Replace the placeholder stats, team names and project details with real ones, both in the page and in the structured data.
 3. Add real project photos with descriptive `alt` text, for example `alt="Structural steel framing for warehouse expansion in Columbus, Ohio"`.
 4. Use HTTPS. Most hosts provide it for free.
@@ -68,6 +68,6 @@ Headshots are in `assets/team/`, cropped to 320×320 WebP. To add or replace a p
 ## Notify Bing instantly (IndexNow)
 The file `760a5792d6344338a02d0f0ba8cc33ff.txt` proves you own the site. After every update you upload, open this link once in your browser:
 
-https://api.indexnow.org/indexnow?url=https://smash-engineering.onrender.com/&key=760a5792d6344338a02d0f0ba8cc33ff
+https://api.indexnow.org/indexnow?url=https://smash-engineering.com/&key=760a5792d6344338a02d0f0ba8cc33ff
 
 A blank page or "200/202" means Bing (and Yandex) received the notice. To notify Bing about a specific page, replace the address after `url=` with that page's address.

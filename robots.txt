@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smash-engineering.onrender.com/sitemap.xml
+Sitemap: https://smash-engineering.com/sitemap.xml
