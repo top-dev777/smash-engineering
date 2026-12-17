@@ -51,9 +51,9 @@ All text is written directly in `index.html`, so Google and Bing can read it:
 6. Create a **Google Business Profile** and a **Bing Places** listing with the same name, address and phone number as the website.
 7. Test the page with Google's Rich Results Test (search.google.com/test/rich-results) and PageSpeed Insights (pagespeed.web.dev).
 
-## Contact form (sends to kevinjameskenyon@gmail.com)
+## Contact form
 Quote requests are emailed through Web3Forms (web3forms.com). The free plan allows 250 submissions a month and needs no account.
-1. Go to web3forms.com, enter kevinjameskenyon@gmail.com under "Create your Access Key", and submit.
+1. Go to web3forms.com, enter the email address that should receive quote requests (for example kevin@smash-engineering.com) under "Create your Access Key", and submit.
 2. Copy the access key from the email Web3Forms sends you.
 3. In `index.html`, find `YOUR_WEB3FORMS_ACCESS_KEY` and replace it with your key. The key is safe to be public.
 4. Upload the updated `index.html` to GitHub. Render redeploys automatically.

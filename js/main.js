@@ -116,11 +116,9 @@ function initCounters() {
 
 /* ==================== CONTACT FORM ==================== */
 /* Quote requests are emailed through Web3Forms (web3forms.com) to the email
-   address that owns the access key in index.html (kevinjameskenyon@gmail.com).
+   address that owns the access key in index.html.
    To change the receiving email, create a new access key for the new address
    and paste it into the access_key field in index.html. */
-const CONTACT_EMAIL = "kevinjameskenyon@gmail.com";
-const CONTACT_PHONE = "(929) 992-9293";
 
 function initForm() {
   const form = document.getElementById("contactForm");
@@ -175,7 +173,7 @@ function initForm() {
       } else {
         console.warn("Web3Forms:", res.status, out.message);
         show("err", "Sorry, the message could not be sent (" + (out.message || "error " + res.status) +
-          "). Please email " + CONTACT_EMAIL + " or call " + CONTACT_PHONE + ".");
+          "). Please try again in a few minutes.");
       }
     } catch (err) {
       // Network or browser blocked the background request: submit the normal way
