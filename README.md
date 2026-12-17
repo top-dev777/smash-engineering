@@ -2,12 +2,34 @@
 
 A one-page website in plain HTML, CSS and JavaScript. It needs no build step. To preview it, double-click `index.html`.
 
+## Pages
+| Page | Address |
+|---|---|
+| Home | `/` |
+| Architectural Services | `/architectural-services/` |
+| Structural Engineering | `/structural-engineering/` |
+| MEP Engineering | `/mep-engineering/` |
+| Mechanical / HVAC | `/mechanical-engineering/` |
+| Electrical Engineering | `/electrical-engineering/` |
+| Plumbing Engineering | `/plumbing-engineering/` |
+| PE Stamping & Sealing | `/pe-stamping/` |
+| Permit Drawings | `/permit-drawings/` |
+| Residential | `/residential/` |
+| Commercial | `/commercial/` |
+| Service Areas | `/service-areas/` |
+| Glossary | `/glossary/` |
+
+Each page is a folder that contains an `index.html`, so web addresses stay clean (for example `smash-engineering.onrender.com/residential/`).
+
+**Previewing on your computer:** links between pages open folders rather than pages when you double-click files. To preview the full site locally, open a terminal in this folder and run `python -m http.server`, then visit http://localhost:8000. On Render everything works automatically.
+
+**Shared header and footer:** every page has its own copy of the menu and footer. If you change a menu item, change it in every page's `index.html`, or ask Claude to update them all.
+
 ## Files
-- `index.html`: all page text, SEO tags and structured data
-- `css/style.css`: styling (brand colors: navy `#0f1f3a`, orange `#ff5a1f`)
+- `css/style.css`: styling for all pages
 - `js/main.js`: menu, animations, project filters and the contact form
-- `assets/`: logos, favicon, app icon and `og-image.png` (the preview image shown when the link is shared)
-- `robots.txt` and `sitemap.xml`: files that help search engines find and read the site
+- `assets/`: logos, icons, team photos, project images and the share image
+- `robots.txt` and `sitemap.xml`: help search engines find every page
 
 ## Editing content
 All text is written directly in `index.html`, so Google and Bing can read it:
@@ -48,4 +70,4 @@ The file `760a5792d6344338a02d0f0ba8cc33ff.txt` proves you own the site. After e
 
 https://api.indexnow.org/indexnow?url=https://smash-engineering.onrender.com/&key=760a5792d6344338a02d0f0ba8cc33ff
 
-A blank page or "200/202" means Bing (and Yandex) received the notice.
+A blank page or "200/202" means Bing (and Yandex) received the notice. To notify Bing about a specific page, replace the address after `url=` with that page's address.

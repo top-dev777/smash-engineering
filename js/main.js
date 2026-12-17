@@ -69,7 +69,9 @@ function initHeader() {
     burger.setAttribute("aria-expanded", "false");
   }));
 
-  const links = [...nav.querySelectorAll(".nav__link:not(.nav__cta)")];
+  // Scroll-spy only for in-page links (#section) on the home page
+  const links = [...nav.querySelectorAll(".nav__link:not(.nav__cta)")]
+    .filter(l => /^#[\w-]+$/.test(l.getAttribute("href")));
   const sections = links.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => {
