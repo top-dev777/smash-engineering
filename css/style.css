@@ -177,24 +177,23 @@ p { margin: 0 0 1em; }
 
 /* ---------- Team ---------- */
 .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
-.member { text-align: center; padding: 2rem 1.4rem; transition: transform .3s; }
-.member:hover { transform: translateY(-6px); }
-.member__avatar { width: 110px; height: 110px; margin: 0 auto 1.2rem; border-radius: 50%; display: grid; place-items: center; font: 800 2rem var(--font-head); color: #fff; background: var(--navy); position: relative; }
-.member__avatar::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px dashed var(--orange); }
-.member h3 { font-size: 1.1rem; margin-bottom: .2em; }
-.member__role { color: var(--orange); font-weight: 600; font-size: .9rem; margin-bottom: .6em; }
-.member__lic { font-size: .82rem; color: var(--muted); margin: 0; }
-.member__badges { display: flex; justify-content: center; gap: .4rem; margin-top: .9rem; flex-wrap: wrap; }
-.member__badges span { font: 700 .7rem var(--font-head); background: var(--bg-alt); color: var(--navy); border-radius: 4px; padding: .3em .6em; }
-
-.member__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.member__avatar:has(img) { background: none; }
-.member--founder { grid-column: 1 / -1; display: flex; align-items: center; gap: 2.5rem; text-align: left; padding: 2.4rem 2.8rem; border-top: 4px solid var(--orange); }
-.member--founder .member__avatar { width: 150px; height: 150px; flex-shrink: 0; margin: 0; }
-.member--founder h3 { font-size: 1.6rem; }
-.member--founder .member__role { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; margin-bottom: .3em; }
-.member--founder .member__lic { font-size: .98rem; max-width: 720px; }
-.member--founder .member__badges { justify-content: flex-start; }
+.member { padding: 0; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.member:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(15,31,58,.14); }
+.member__photo { aspect-ratio: 5 / 4; background: #2c2f33; overflow: hidden; position: relative; }
+.member__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.member:hover .member__photo img { transform: scale(1.04); }
+.member__photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--orange); }
+.member__info { padding: 1.2rem 1.3rem 1.4rem; text-align: center; }
+.member h3 { font-size: 1.15rem; margin-bottom: .2em; }
+.member__role { color: var(--orange); font-weight: 600; font-size: .9rem; margin: 0; }
+.member--founder { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: stretch; }
+.member--founder .member__info { align-self: center; }
+.member--founder .member__photo { aspect-ratio: auto; height: 100%; min-height: 320px; }
+.member--founder .member__photo::after { top: 0; bottom: 0; left: auto; width: 4px; height: auto; }
+.member--founder .member__info { text-align: left; padding: 2.4rem 2.8rem; }
+.member--founder .member__role { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; margin-bottom: .4em; }
+.member--founder h3 { font-size: 1.8rem; }
+.member__bio { color: var(--muted); margin: .6em 0 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- CTA ---------- */
@@ -260,8 +259,10 @@ p { margin: 0 0 1em; }
   .section { padding: 70px 0; }
   .services, .projects, .team, .values, .features { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; gap: 0; }
-  .member--founder { flex-direction: column; text-align: center; padding: 2rem 1.4rem; }
-  .member--founder .member__badges { justify-content: center; }
+  .member--founder { grid-template-columns: 1fr; }
+  .member--founder .member__photo { aspect-ratio: 5 / 4; min-height: 0; }
+  .member--founder .member__photo::after { top: auto; left: 0; width: auto; height: 4px; }
+  .member--founder .member__info { text-align: center; padding: 1.6rem 1.4rem 2rem; }
   .footer__inner { grid-template-columns: 1fr; }
   .footer__bottom { flex-direction: column; gap: .6rem; }
   .tilemap { gap: 3px; }
