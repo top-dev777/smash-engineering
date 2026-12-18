@@ -72,7 +72,8 @@ https://api.indexnow.org/indexnow?url=https://smash-engineering.com/&key=760a579
 
 A blank page or "200/202" means Bing (and Yandex) received the notice. To notify Bing about a specific page, replace the address after `url=` with that page's address.
 
-## Google Tag Manager and Analytics
-- Every page loads Google Tag Manager container `GTM-PC2D3QC6`. Google Analytics is configured inside Tag Manager, not in the page code.
-- When a quote request is sent successfully, the site sends a `generate_lead` event to Tag Manager, with `project_state` and `service_needed`. No names, emails or project details are sent.
-- The Privacy Policy page (`/privacy-policy/`) explains the analytics and form handling. Update it if you add other tracking tools.
+## Google Analytics
+- Every page loads Google Analytics 4 directly (Measurement ID `G-515WNG4JTL`), with no Tag Manager.
+- When a quote request is sent successfully, the site sends a `generate_lead` event with `project_state` and `service_needed`. No names, emails or project details are sent.
+- In Google Analytics, go to Admin → Events and mark `generate_lead` as a key event to count quote requests as conversions.
+- The Privacy Policy page (`/privacy-policy/`) explains the analytics and form handling.

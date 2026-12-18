@@ -38,16 +38,30 @@ function drawProjectArt() {
 /* ==================== PROJECT FILTERS ==================== */
 function initFilters() {
   const grid = document.getElementById("projectsGrid");
+  const more = document.getElementById("moreProjects");
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll(".project")];
+  let expanded = false, current = "all";
+  const apply = () => {
+    cards.forEach(card => {
+      const match = current === "all" || card.dataset.type.split(" ").includes(current);
+      // "All" view shows the first cards until expanded; a discipline filter shows every match
+      const collapsed = current === "all" && !expanded && card.classList.contains("project--more");
+      card.classList.toggle("hide", !match || collapsed);
+      if (match && !collapsed) card.classList.add("visible");
+    });
+    if (more) more.parentElement.hidden = current !== "all" || expanded;
+  };
   document.querySelectorAll(".filter").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      const f = btn.dataset.filter;
-      grid.querySelectorAll(".project").forEach(card => {
-        card.classList.toggle("hide", f !== "all" && card.dataset.type !== f);
-      });
+      current = btn.dataset.filter;
+      apply();
     });
   });
+  if (more) more.addEventListener("click", () => { expanded = true; apply(); });
+  apply();
 }
 
 /* ==================== HEADER & MENU ==================== */
@@ -127,10 +141,11 @@ function initForm() {
   const btn = form.querySelector("button[type=submit]");
   const show = (type, text) => { status.className = "form__status " + type; status.textContent = text; };
   const THANKS = "Thank you! Your request has been sent. We'll reply within one business day.";
-  // Tell Google Tag Manager / Analytics that a quote request was sent (no personal details are included)
+  // Tell Google Analytics that a quote request was sent (no personal details are included)
   const trackLead = (state, service) => {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "generate_lead", form_name: "quote_request", project_state: state || "", service_needed: service || "" });
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", { form_name: "quote_request", project_state: state || "", service_needed: service || "" });
+    }
   };
 
   // Returning from a normal (non-JavaScript) submission
