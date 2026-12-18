@@ -336,3 +336,9 @@ p { margin: 0 0 1em; }
   .js .reveal { opacity: 1; transform: none; }
 }
 .area-note { margin-top: 1.6rem; color: var(--muted); font-size: .95rem; max-width: 900px; }
+
+/* Privacy policy */
+.legal { max-width: 780px; }
+.legal h2 { font-size: 1.3rem; margin-top: 2rem; }
+.legal p { color: var(--muted); }
+.footer__bottom a { display: inline; }

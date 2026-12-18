@@ -127,10 +127,16 @@ function initForm() {
   const btn = form.querySelector("button[type=submit]");
   const show = (type, text) => { status.className = "form__status " + type; status.textContent = text; };
   const THANKS = "Thank you! Your request has been sent. We'll reply within one business day.";
+  // Tell Google Tag Manager / Analytics that a quote request was sent (no personal details are included)
+  const trackLead = (state, service) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "generate_lead", form_name: "quote_request", project_state: state || "", service_needed: service || "" });
+  };
 
   // Returning from a normal (non-JavaScript) submission
   if (new URLSearchParams(location.search).get("sent") === "1") {
     show("ok", THANKS);
+    trackLead();
     history.replaceState(null, "", location.pathname + "#contact");
   }
 
@@ -169,6 +175,7 @@ function initForm() {
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.success) {
         show("ok", THANKS);
+        trackLead(data["Project state"], data["Service needed"]);
         form.reset();
       } else {
         console.warn("Web3Forms:", res.status, out.message);
