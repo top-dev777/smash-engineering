@@ -351,3 +351,8 @@ p { margin: 0 0 1em; }
 .related--states { margin-bottom: 2.2rem; }
 .region li a { color: var(--navy); font-weight: 600; }
 .region li small { color: var(--muted); }
+
+.form__privacy { font-size: .78rem; color: var(--muted); margin: .8rem 0 0; line-height: 1.5; }
+.form__privacy a, .contact__list a { color: inherit; text-decoration: underline; }
+
+.section__head p a { color: var(--orange); font-weight: 600; text-decoration: underline; }

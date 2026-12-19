@@ -63,6 +63,7 @@
       "@id": "https://smash-engineering.com/#business",
       "name": "Smash Engineering",
       "url": "https://smash-engineering.com/",
+      "email": "kevin@smash-engineering.com",
       "logo": "https://smash-engineering.com/assets/favicon-512.png",
       "image": "https://smash-engineering.com/assets/og-image.png",
       "description": "Licensed architects and professional engineers providing stamped, sealed and permit-ready architectural, structural and MEP (mechanical, electrical, plumbing) plans for residential and commercial projects, new construction and remodeling in 40+ U.S. states.",
@@ -528,9 +529,9 @@
       <div class="container">
         <ul class="stats reveal">
           <li><strong data-count="40" data-suffix="+">40+</strong><span>States licensed</span></li>
-          <li><strong data-count="1200" data-suffix="+">1,200+</strong><span>Projects delivered</span></li>
+          <li><strong data-count="273" data-suffix="+">273+</strong><span>Projects delivered</span></li>
           <li><strong data-count="3">3</strong><span>Core disciplines</span></li>
-          <li><strong data-count="98" data-suffix="%">98%</strong><span>First-round permit approvals</span></li>
+          <li><strong data-count="13">13</strong><span>States with recent projects</span></li>
         </ul>
       </div>
     </section>
@@ -643,7 +644,7 @@
           <p class="eyebrow">About Smash Engineering</p>
           <h2 id="about-title">Built by engineers who hate delays as much as you do.</h2>
           <p>Smash Engineering was founded on a simple idea: an architecture and engineering firm should move at the speed of the projects it serves. Our licensed architects and professional engineers work as one integrated studio, so architectural, structural and MEP design are coordinated from day one.</p>
-          <p>As a multidisciplinary engineering firm, we offer licensed architectural and engineering services (A&amp;E services) in one place: architectural engineering, design engineering, construction engineering and professional engineering services. Clients use us as their consulting engineer, engineering consultant and engineering design firm for complete building engineering services, so architecture and engineering services stay coordinated on every project.</p>
+          <p>From a residential addition to a commercial tenant improvement, we define the design scope early, confirm what your building department needs for the permit set, and keep architecture, structural and MEP coordinated through the whole project. Homeowners, contractors, developers and business owners get one team and one point of contact.</p>
           <p>With licenses in more than 40 states, we are a single point of contact for developers, general contractors, franchise owners and national brands that need stamped drawings for projects coast to coast.</p>
           <div class="values">
             <div><h3>Speed</h3><p>Clear schedules and fast turnaround on drawings and revisions.</p></div>
@@ -734,24 +735,24 @@
           <h3>States we serve with stamped architectural, structural and MEP drawings · <a class="service__more" style="margin:0" href="service-areas/">See service areas →</a></h3>
           <ul>
             <li>Alabama</li>
-            <li>Arizona</li>
+            <li><a href="service-areas/arizona/">Arizona</a></li>
             <li>Arkansas</li>
-            <li>California</li>
+            <li><a href="service-areas/california/">California</a></li>
             <li>Colorado</li>
-            <li>Connecticut</li>
+            <li><a href="service-areas/connecticut/">Connecticut</a></li>
             <li>Delaware</li>
-            <li>Florida</li>
+            <li><a href="service-areas/florida/">Florida</a></li>
             <li>Georgia</li>
             <li>Idaho</li>
-            <li>Illinois</li>
+            <li><a href="service-areas/illinois/">Illinois</a></li>
             <li>Indiana</li>
             <li>Iowa</li>
             <li>Kansas</li>
             <li>Kentucky</li>
             <li>Louisiana</li>
             <li>Maryland</li>
-            <li>Massachusetts</li>
-            <li>Michigan</li>
+            <li><a href="service-areas/massachusetts/">Massachusetts</a></li>
+            <li><a href="service-areas/michigan/">Michigan</a></li>
             <li>Minnesota</li>
             <li>Mississippi</li>
             <li>Missouri</li>
@@ -760,20 +761,20 @@
             <li>New Hampshire</li>
             <li>New Jersey</li>
             <li>New Mexico</li>
-            <li>New York</li>
-            <li>North Carolina</li>
+            <li><a href="service-areas/new-york/">New York</a></li>
+            <li><a href="service-areas/north-carolina/">North Carolina</a></li>
             <li>Ohio</li>
             <li>Oklahoma</li>
             <li>Oregon</li>
-            <li>Pennsylvania</li>
+            <li><a href="service-areas/pennsylvania/">Pennsylvania</a></li>
             <li>Rhode Island</li>
             <li>South Carolina</li>
             <li>South Dakota</li>
             <li>Tennessee</li>
-            <li>Texas</li>
+            <li><a href="service-areas/texas/">Texas</a></li>
             <li>Utah</li>
-            <li>Virginia</li>
-            <li>Washington</li>
+            <li><a href="service-areas/virginia/">Virginia</a></li>
+            <li><a href="service-areas/washington/">Washington</a></li>
             <li>West Virginia</li>
             <li>Wisconsin</li>
           </ul>
@@ -1152,6 +1153,10 @@
           <p>Tell us about your project using the form, and a licensed architect or engineer will reply within one business day.</p>
           <address class="contact__list">
             <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" /></svg>
+              <span><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a></span>
+            </div>
+            <div>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2" /></svg>
               <span>Mon – Fri, 8:00 AM – 6:00 PM</span>
             </div>
@@ -1236,16 +1241,24 @@
             </label>
             <label>Service needed
               <select name="Service needed">
-                <option>Architectural services</option>
+                <option value="">Select a service</option>
+                <option>Architectural design</option>
                 <option>Structural engineering</option>
                 <option>MEP engineering</option>
-                <option>Full package (all disciplines)</option>
+                <option>Mechanical / HVAC</option>
+                <option>Electrical design</option>
+                <option>Plumbing design</option>
+                <option>PE plan review and stamping</option>
+                <option>Permit drawings</option>
+                <option>Structural assessment / inspection</option>
+                <option>Multiple disciplines</option>
                 <option>Not sure yet</option>
               </select>
             </label>
           </div>
-          <label>Project details *<textarea name="Project details" rows="5" required placeholder="Building type, square footage, schedule..."></textarea></label>
-          <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+          <label>Project details *<textarea name="Project details" rows="5" required placeholder="Project city, building type, approximate square footage, drawings or review needed, target permit date, and whether you have existing plans."></textarea></label>
+          <button type="submit" class="btn btn--primary btn--block">Request a Quote</button>
+          <p class="form__privacy">We use your details only to respond to your inquiry. See our <a href="privacy-policy/">Privacy Policy</a>. Please don't include confidential files; we'll send a secure link for drawings.</p>
           <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -1269,7 +1282,7 @@
       </div>
       <div>
         <h3>Company</h3>
-        <a href="#about">About us</a><a href="#team">Our team</a><a href="#faq">FAQ</a><a href="#contact">Get a quote</a>
+        <a href="#about">About us</a><a href="#team">Our team</a><a href="#faq">FAQ</a><a href="#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">

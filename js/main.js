@@ -203,7 +203,7 @@ function initForm() {
       HTMLFormElement.prototype.submit.call(form);
     } finally {
       btn.disabled = false;
-      btn.textContent = "Send Message";
+      btn.textContent = "Request a Quote";
     }
   });
 
