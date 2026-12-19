@@ -221,3 +221,53 @@ document.addEventListener("DOMContentLoaded", () => {
   initForm();
   document.getElementById("year").textContent = new Date().getFullYear();
 });
+
+/* ==================== REVIEWS SLIDER ==================== */
+function initReviews() {
+  const root = document.querySelector(".reviews-slider");
+  if (!root || root.closest("[hidden]")) return;
+  const track = root.querySelector(".reviews");
+  const cards = [...track.children];
+  const prev = root.querySelector(".reviews-slider__btn--prev");
+  const next = root.querySelector(".reviews-slider__btn--next");
+  const dotsBox = root.querySelector(".reviews-slider__dots");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const perView = () => Math.max(1, Math.round(track.clientWidth / cards[0].getBoundingClientRect().width));
+  const pages = () => Math.max(1, cards.length - perView() + 1);
+  const current = () => Math.round(track.scrollLeft / (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1));
+  const go = i => { const n = pages(); i = (i + n) % n; track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? "auto" : "smooth" }); };
+  let dots = [];
+  const build = () => {
+    const n = pages();
+    root.classList.toggle("is-static", n <= 1);
+    dotsBox.innerHTML = "";
+    dots = Array.from({ length: n }, (_, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", `Go to review ${i + 1}`);
+      b.addEventListener("click", () => { go(i); restart(); });
+      dotsBox.appendChild(b); return b;
+    });
+    update();
+  };
+  const update = () => {
+    const i = Math.min(current(), pages() - 1);
+    dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  };
+  prev.addEventListener("click", () => { go(current() - 1); restart(); });
+  next.addEventListener("click", () => { go(current() + 1); restart(); });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+  });
+  let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(update, 80); }, { passive: true });
+  // gentle auto-advance; pauses on hover, focus or touch, and is off for reduced-motion users
+  let timer = null;
+  const start = () => { if (!reduce && pages() > 1) timer = setInterval(() => go(current() + 1), 6000); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  function restart() { stop(); start(); }
+  ["mouseenter", "focusin", "touchstart"].forEach(ev => root.addEventListener(ev, stop, { passive: true }));
+  ["mouseleave", "focusout"].forEach(ev => root.addEventListener(ev, start));
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  build(); start();
+}
+document.addEventListener("DOMContentLoaded", initReviews);
