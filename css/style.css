@@ -401,3 +401,8 @@ p { margin: 0 0 1em; }
 .footer .footer__social { gap: .6rem; }
 .footer .footer__social a { width: 42px; height: 42px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; gap: 0; }
 .footer__brand .footer__social img { width: 20px; height: 20px; flex: none; }
+
+/* performance: let the browser skip layout/paint of sections until they are near the viewport */
+main > .section, main > .cta { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+/* turned off once the page is idle, or before any in-page jump, so anchor links land exactly */
+html.cv-off main > .section, html.cv-off main > .cta { content-visibility: visible; }

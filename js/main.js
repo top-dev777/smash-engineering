@@ -6,34 +6,23 @@
    ========================================================= */
 document.documentElement.classList.add("js");
 
-/* ==================== PROJECT ILLUSTRATIONS ==================== */
-// Line drawings shown when a project card has no photo (decorative only)
-const ART = {
-  building: `<rect x="90" y="60" width="140" height="130"/><path d="M90 100H230M90 140H230M136 60V190M184 60V190"/><rect x="145" y="155" width="30" height="35"/>`,
-  retail: `<path d="M60 90H260V190H60Z M50 90L70 60H250L270 90"/><path d="M60 90q20 20 40 0q20 20 40 0q20 20 40 0q20 20 40 0q20 20 40 0"/><rect x="85" y="120" width="60" height="45"/><rect x="185" y="120" width="40" height="70"/>`,
-  warehouse: `<path d="M40 190V90L160 55L280 90V190Z"/><path d="M70 190V140H110V190M130 190V140H170V190M190 190V140H230V190"/><path d="M40 110H280"/>`,
-  truss: `<path d="M30 150H290M30 90H290M30 150L60 90L90 150L120 90L150 150L180 90L210 150L240 90L270 150L290 110"/><path d="M30 90V190M290 90V190"/><rect x="120" y="55" width="80" height="35"/>`,
-  tower: `<rect x="120" y="30" width="80" height="165"/><path d="M120 55H200M120 80H200M120 105H200M120 130H200M120 155H200M146 30V195M174 30V195"/><rect x="60" y="120" width="60" height="75"/><rect x="200" y="100" width="60" height="95"/>`,
-  duct: `<path d="M30 80H180V130H290 M30 110H150V160H290"/><path d="M60 80V110M100 80V110M140 80V110M200 130V160M240 130V160"/><circle cx="90" cy="165" r="22"/><path d="M75 165H105M90 150V180"/>`
-};
-
-function drawProjectArt() {
-  const bgs = [["#0f1f3a", "#1d3561"], ["#172b4d", "#25457a"], ["#13284a", "#2a3f66"]];
-  document.querySelectorAll(".project__img[data-art]").forEach((box, i) => {
-    if (box.querySelector("img")) return; // a real photo was added
-    const [a, b] = bgs[i % bgs.length];
-    const svg = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
-        <pattern id="p${i}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(255,255,255,.06)"/></pattern>
-      </defs>
-      <rect width="320" height="200" fill="url(#g${i})"/><rect width="320" height="200" fill="url(#p${i})"/>
-      <g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".9">${ART[box.dataset.art] || ART.building}</g>
-      <path d="M20 192H300" stroke="#ff5a1f" stroke-width="2"/>
-    </svg>`;
-    box.insertAdjacentHTML("afterbegin", svg);
+/* ==================== RENDER OPTIMIZATION ==================== */
+// Sections off screen skip rendering at first (CSS content-visibility). Render everything
+// before any in-page jump and once the page is idle, so anchors and scrolling stay exact.
+(function () {
+  const root = document.documentElement;
+  const full = () => root.classList.add("cv-off");
+  if (location.hash) full();
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a) full();
+  }, true);
+  window.addEventListener("hashchange", full);
+  window.addEventListener("load", () => {
+    const later = window.requestIdleCallback || (cb => setTimeout(cb, 1200));
+    setTimeout(() => later(full), 1500);
   });
-}
+})();
 
 /* ==================== PROJECT FILTERS ==================== */
 function initFilters() {
@@ -213,7 +202,6 @@ function initForm() {
 
 /* ==================== INIT ==================== */
 document.addEventListener("DOMContentLoaded", () => {
-  drawProjectArt();
   initFilters();
   initHeader();
   initReveal();
