@@ -61,7 +61,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.min.css" />
 
   <!-- ===== Structured data (helps Google & Bing understand the business) ===== -->
   <script type="application/ld+json">
@@ -409,7 +409,7 @@
           "name": "Which states are you licensed in?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our architects and engineers are licensed in 43 states, including Texas, California, Florida, New York, Illinois, Georgia, Arizona and Ohio. See the full list of states we serve above, or contact us to confirm licensing for your project location."
+            "text": "Our architects and engineers are licensed in 40+ states, including Texas, California, Florida, New York, Illinois, Georgia, Arizona and Ohio. See the full list of states we serve above, or contact us to confirm licensing for your project location."
           }
         },
         {
@@ -441,7 +441,7 @@
           "name": "What do I need to send for a quote?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send the project address, building type, approximate square footage, the services you need and any existing plans or photos. We usually reply with a proposal within 48 hours."
+            "text": "Send the project address, building type, approximate square footage, the services you need and any existing plans or photos. We reply within one business day."
           }
         },
         {
@@ -449,7 +449,7 @@
           "name": "How much do architectural or engineering drawings cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Structural engineering cost, architectural drawing cost and PE stamping cost depend on the project type, size and state. Send us your project details for a free, fixed-price quote, usually within 48 hours."
+            "text": "Structural engineering cost, architectural drawing cost and PE stamping cost depend on the project type, size and state. Send us your project details for a free, fixed-price quote. We reply within one business day."
           }
         },
         {
@@ -467,6 +467,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
@@ -492,8 +493,16 @@
         <a href="residential/" class="nav__link">Residential</a>
         <a href="commercial/" class="nav__link">Commercial</a>
         <a href="#projects" class="nav__link">Projects</a>
-        <a href="#team" class="nav__link">Team</a>
         <a href="service-areas/" class="nav__link">Service Areas</a>
+        <div class="nav__dd nav__dd--right">
+          <a href="about/" class="nav__link nav__ddbtn" aria-haspopup="true">About <span aria-hidden="true">▾</span></a>
+          <div class="nav__menu">
+            <a href="about/">About us</a>
+            <a href="about/#team">Our team</a>
+            <a href="guides/">Guides</a>
+            <a href="glossary/">A&amp;E glossary</a>
+          </div>
+        </div>
         <a href="#contact" class="nav__link nav__cta">Get a Quote</a>
       </nav>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -502,7 +511,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
       <div class="hero__grid" aria-hidden="true"></div>
@@ -660,7 +669,8 @@
           <h2 id="about-title">Built by engineers who hate delays as much as you do.</h2>
           <p>Smash Engineering was founded on a simple idea: an architecture and engineering firm should move at the speed of the projects it serves. Our licensed architects and professional engineers work as one integrated studio, so architectural, structural and MEP design are coordinated from day one.</p>
           <p>From a residential addition to a commercial tenant improvement, we define the design scope early, confirm what your building department needs for the permit set, and keep architecture, structural and MEP coordinated through the whole project. Homeowners, contractors, developers and business owners get one team and one point of contact.</p>
-          <p>With licenses in more than 40 states, we are a single point of contact for developers, general contractors, franchise owners and national brands that need stamped drawings for projects coast to coast.</p>
+          <p>With licenses in 40+ states, we are a single point of contact for developers, general contractors, franchise owners and national brands that need stamped drawings for projects coast to coast.</p>
+          <p><a class="service__more" href="about/">More about us and our team →</a></p>
           <div class="values">
             <div><h3>Speed</h3><p>Clear schedules and fast turnaround on drawings and revisions.</p></div>
             <div><h3>Precision</h3><p>QA/QC reviews on every drawing set before it is sealed.</p></div>
@@ -684,7 +694,7 @@
       <div class="container coverage">
         <div class="coverage__text reveal">
           <p class="eyebrow">Where we work</p>
-          <h2 id="coverage-title">Architects &amp; engineers licensed in <span class="accent">43</span> states</h2>
+          <h2 id="coverage-title">Architects &amp; engineers licensed in <span class="accent">40+</span> states</h2>
           <p>Our architects and engineers hold active licenses across the country, so your project gets stamped and sealed drawings without hiring a new local consultant for every site.</p>
           <div class="legend">
             <span><i class="dot dot--on"></i> Licensed</span>
@@ -1166,6 +1176,7 @@
       </div>
     </section>
 
+    <!-- ============ FAQ ============ -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq">
         <div class="section__head reveal">
@@ -1179,7 +1190,7 @@
           </details>
           <details class="faq__item">
             <summary>Which states are you licensed in?</summary>
-            <p>Our architects and engineers are licensed in 43 states, including Texas, California, Florida, New York, Illinois, Georgia, Arizona and Ohio. See the full list of states we serve above, or contact us to confirm licensing for your project location.</p>
+            <p>Our architects and engineers are licensed in 40+ states, including Texas, California, Florida, New York, Illinois, Georgia, Arizona and Ohio. See the full list of states we serve above, or contact us to confirm licensing for your project location.</p>
           </details>
           <details class="faq__item">
             <summary>Do you provide MEP drawings for permits?</summary>
@@ -1195,11 +1206,11 @@
           </details>
           <details class="faq__item">
             <summary>What do I need to send for a quote?</summary>
-            <p>Send the project address, building type, approximate square footage, the services you need and any existing plans or photos. We usually reply with a proposal within 48 hours.</p>
+            <p>Send the project address, building type, approximate square footage, the services you need and any existing plans or photos. We reply within one business day.</p>
           </details>
           <details class="faq__item">
             <summary>How much do architectural or engineering drawings cost?</summary>
-            <p>Structural engineering cost, architectural drawing cost and PE stamping cost depend on the project type, size and state. Send us your project details for a free, fixed-price quote, usually within 48 hours.</p>
+            <p>Structural engineering cost, architectural drawing cost and PE stamping cost depend on the project type, size and state. Send us your project details for a free, fixed-price quote. We reply within one business day.</p>
           </details>
           <details class="faq__item">
             <summary>Are you an architect or engineer near me?</summary>
@@ -1210,11 +1221,25 @@
     </section>
 
     <!-- ============ CTA ============ -->
+    <!-- GUIDES:START (generated by build_pages.py; edit scripts/guides_content.py) -->
+    <section class="section section--alt" id="guides" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Guides</p>
+          <h2 id="guides-title">Answers before you start</h2>
+          <p>Plain-English guides from our architects and engineers on permits, stamping and what your project needs.</p>
+        </div>
+        <div class="guide-cards reveal"><article class="card guide-card"><p class="guide-card__tag">Structural</p><h3><a href="guides/remove-load-bearing-wall/">Do I need a structural engineer to remove a load-bearing wall?</a></h3><p class="guide-card__sum">How to tell if a wall is carrying load, what the engineer designs to replace it, and what to send for a quote.</p><p class="guide-card__more" aria-hidden="true">Read the guide →</p></article><article class="card guide-card"><p class="guide-card__tag">PE stamping</p><h3><a href="guides/how-pe-stamping-works/">How PE stamping works, and what an engineer can and can&#x27;t stamp</a></h3><p class="guide-card__sum">What a PE stamp means, when an engineer can seal someone else&#x27;s drawings, and the signs of a rubber-stamp service.</p><p class="guide-card__more" aria-hidden="true">Read the guide →</p></article><article class="card guide-card"><p class="guide-card__tag">Permits</p><h3><a href="guides/permit-drawing-set/">What&#x27;s included in a permit drawing set for a house, addition or remodel?</a></h3><p class="guide-card__sum">The sheets most building departments expect, what changes from project to project, and why sets come back with corrections.</p><p class="guide-card__more" aria-hidden="true">Read the guide →</p></article></div>
+        <div class="projects__more"><a class="btn btn--ghost" href="guides/">See all guides</a></div>
+      </div>
+    </section>
+    <!-- GUIDES:END -->
+
     <section class="cta">
       <div class="container cta__inner reveal">
         <div>
           <h2>Need stamped drawings in a new state?</h2>
-          <p>Send us your plans and project location. We'll confirm licensing and send a proposal within 48 hours.</p>
+          <p>Send us your plans and project location. We'll confirm licensing and reply within one business day.</p>
         </div>
         <a href="#contact" class="btn btn--light">Request a Proposal</a>
       </div>
@@ -1359,11 +1384,11 @@
       </div>
       <div>
         <h3>Projects &amp; areas</h3>
-        <a href="residential/">Residential projects</a><a href="commercial/">Commercial projects</a><a href="#projects">Featured projects</a><a href="service-areas/">Service areas</a><a href="glossary/">A&amp;E glossary</a>
+        <a href="residential/">Residential projects</a><a href="commercial/">Commercial projects</a><a href="#projects">Featured projects</a><a href="service-areas/">Service areas</a><a href="guides/">Guides</a>
       </div>
       <div>
         <h3>Company</h3>
-        <a href="#about">About us</a><a href="#team">Our team</a><a href="#faq">FAQ</a><a href="#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
+        <a href="about/">About us</a><a href="about/#team">Our team</a><a href="glossary/">A&amp;E glossary</a><a href="#faq">FAQ</a><a href="#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -1372,6 +1397,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.min.js" defer></script>
 </body>
 </html>

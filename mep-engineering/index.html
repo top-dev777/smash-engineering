@@ -19,17 +19,18 @@
     });
   </script>
   <!-- End Google Analytics -->
-  <title>MEP Engineering Services | Smash Engineering</title>
-  <meta name="description" content="MEP engineering firm for mechanical, electrical and plumbing design, MEP coordination and stamped MEP permit drawings for homes and commercial buildings." />
+  <title>MEP Engineering &amp; Design Services | Smash Engineering</title>
+  <meta name="description" content="MEP engineering and design services: stamped mechanical, electrical and plumbing drawings, calculations and energy documents for commercial and home permits." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://smash-engineering.com/mep-engineering/" />
   <meta name="theme-color" content="#0f1f3a" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Smash Engineering" />
-  <meta property="og:title" content="MEP Engineering Services | Smash Engineering" />
-  <meta property="og:description" content="MEP engineering firm for mechanical, electrical and plumbing design, MEP coordination and stamped MEP permit drawings for homes and commercial buildings." />
+  <meta property="og:title" content="MEP Engineering &amp; Design Services | Smash Engineering" />
+  <meta property="og:description" content="MEP engineering and design services: stamped mechanical, electrical and plumbing drawings, calculations and energy documents for commercial and home permits." />
   <meta property="og:url" content="https://smash-engineering.com/mep-engineering/" />
   <meta property="og:image" content="https://smash-engineering.com/assets/og-image.png" />
+
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -43,7 +44,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.min.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +53,7 @@
       "@type": "Service",
       "name": "MEP Engineering Services",
       "serviceType": "MEP Engineering Services",
-      "description": "MEP engineering firm for mechanical, electrical and plumbing design, MEP coordination and stamped MEP permit drawings for homes and commercial buildings.",
+      "description": "MEP engineering and design services: stamped mechanical, electrical and plumbing drawings, calculations and energy documents for commercial and home permits.",
       "url": "https://smash-engineering.com/mep-engineering/",
       "provider": {
         "@type": "ProfessionalService",
@@ -271,6 +272,14 @@
         },
         {
           "@type": "Question",
+          "name": "What is included in MEP design services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mechanical, electrical and plumbing drawings, the load calculations behind them, equipment and panel schedules, and the energy code documents your jurisdiction requires, signed and sealed for permit."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What do you need to start an MEP project?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -287,10 +296,42 @@
         },
         {
           "@type": "Question",
+          "name": "Do you provide MEP design for commercial tenant improvements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tenant improvements for retail, restaurants and offices are a large part of our MEP work. Send the architectural plans, landlord criteria and photos of the existing equipment to get started."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can you coordinate MEP with my architect?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. We regularly provide MEP coordination for outside architects, and we also offer architecture in-house."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work from existing drawings or photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Existing drawings, photos of panels and equipment nameplates, and a simple site survey are usually enough to start. If more information is needed, we tell you what to gather or arrange a site visit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is MEP documentation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the set of drawings, schedules, calculations and notes that describe a building's mechanical, electrical and plumbing systems for permit review and construction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you install MEP systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We design and engineer the systems and provide stamped drawings. Licensed contractors install them."
           }
         }
       ]
@@ -300,6 +341,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="../" class="header__logo" aria-label="Smash Engineering home">
@@ -323,8 +365,16 @@
         <a href="../residential/" class="nav__link">Residential</a>
         <a href="../commercial/" class="nav__link">Commercial</a>
         <a href="../#projects" class="nav__link">Projects</a>
-        <a href="../#team" class="nav__link">Team</a>
         <a href="../service-areas/" class="nav__link">Service Areas</a>
+        <div class="nav__dd nav__dd--right">
+          <a href="../about/" class="nav__link nav__ddbtn" aria-haspopup="true">About <span aria-hidden="true">▾</span></a>
+          <div class="nav__menu">
+            <a href="../about/">About us</a>
+            <a href="../about/#team">Our team</a>
+            <a href="../guides/">Guides</a>
+            <a href="../glossary/">A&amp;E glossary</a>
+          </div>
+        </div>
         <a href="../#contact" class="nav__link nav__cta">Get a Quote</a>
       </nav>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -333,14 +383,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container page-hero__inner">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span><span aria-current="page">MEP Engineering</span></nav>
         <p class="eyebrow">MEP engineering</p>
         <h1>MEP engineering: mechanical, electrical &amp; plumbing design</h1>
-        <p class="lead">Smash Engineering is an MEP engineering firm with licensed MEP engineers who design building systems that are efficient, code-compliant and coordinated. We deliver MEP drawings, MEP calculations and stamped MEP permit drawings for residential and commercial projects.</p>
+        <p class="lead">Smash Engineering is an MEP engineering firm with licensed engineers who design building systems that are efficient, code-compliant and coordinated. We deliver MEP drawings, calculations and stamped permit sets for commercial and residential projects.</p>
         <div class="hero__actions">
           <a href="../#contact" class="btn btn--primary">Get a Free Quote</a>
           <a href="../#projects" class="btn btn--ghost">See Our Projects</a>
@@ -350,18 +400,42 @@
     <section class="section">
       <div class="container">
         <div class="section__head section__head--left"><h2>One team for mechanical, electrical and plumbing design</h2><p>Our MEP design keeps every system in step with the architecture and structure, so ducts, conduits and pipes fit before construction starts.</p></div>
-        <div class="feature-cards"><article class="card feature-card"><h3>Mechanical engineering</h3><p>HVAC design, load calculations, ventilation and ductwork design for heating and cooling systems.</p></article><article class="card feature-card"><h3>Electrical engineering</h3><p>Electrical system design, power distribution, lighting design, panel schedules and fire alarm.</p></article><article class="card feature-card"><h3>Plumbing engineering</h3><p>Plumbing system design for water supply, drainage, sanitary, sewer and gas piping.</p></article></div>
+        <div class="feature-cards feature-cards--3"><article class="card feature-card"><h3>Mechanical engineering</h3><p>HVAC design, load calculations, ventilation and ductwork design for heating and cooling systems.</p></article><article class="card feature-card"><h3>Electrical engineering</h3><p>Electrical system design, power distribution, lighting design, panel schedules and fire alarm.</p></article><article class="card feature-card"><h3>Plumbing engineering</h3><p>Plumbing system design for water supply, drainage, sanitary, sewer and gas piping.</p></article></div><p class="section__note">More detail on each discipline: <a href="../mechanical-engineering/">mechanical</a>, <a href="../electrical-engineering/">electrical</a> and <a href="../plumbing-engineering/">plumbing</a>.</p>
       </div>
     </section>
     <section class="section section--alt">
       <div class="container">
-        <div class="section__head section__head--left"><h2>MEP services we provide</h2><p>A coordinated MEP package can include HVAC layouts and load calculations, electrical power and lighting plans, panel schedules, plumbing layouts and riser diagrams, and energy-code documentation. The exact deliverables depend on the building use, equipment, existing utilities and your jurisdiction.</p></div>
+        <div class="section__head section__head--left"><h2>MEP design services and deliverables</h2><p>Our MEP permit drawings describe each system for plan review and for the contractors who build it, backed by the MEP calculations the code requires. The exact deliverables depend on the building use, equipment, existing utilities and your jurisdiction.</p></div>
+        <ul class="checklist"><li>HVAC layouts, load calculations and equipment schedules</li><li>Ventilation, exhaust and make-up air design</li><li>Power and lighting plans with panel schedules</li><li>Electrical load calculations and single-line diagrams</li><li>Plumbing layouts, riser diagrams and gas piping</li><li>Energy code compliance documents</li><li>General notes and specifications on the drawings</li><li>Responses to plan review comments</li></ul>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>Commercial MEP design</h2><p>Tenant improvements, retail stores, restaurants and offices almost always need stamped MEP drawings for permit. We work from the architect&#x27;s plans, the landlord&#x27;s design criteria and the existing systems, and size new equipment for the way the space will be used.</p></div>
+        <div class="feature-cards feature-cards--3"><article class="card feature-card"><h3>Retail &amp; office tenant improvements</h3><p>HVAC, lighting, power, fire alarm and plumbing for new or reconfigured tenant spaces, as on our retail store project at a shopping center in Newport Beach, California.</p></article><article class="card feature-card"><h3>Restaurants &amp; food service</h3><p>Kitchen equipment connections, gas piping and grease waste, including the plumbing risers, grease waste and gas piping we designed for a quick-service restaurant in North Carolina.</p></article><article class="card feature-card"><h3>Public &amp; institutional buildings</h3><p>MEP coordinated with architecture and civil drawings, as on the administration building replacement in Lake Havasu City, Arizona.</p></article></div>
+      </div>
+    </section>
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>Residential MEP design</h2><p>Larger homes, additions and homes with shops or accessory units often need engineered heating and cooling, electrical service calculations and plumbing layouts. Recent work includes a lake house in Brighton, Michigan, a three-story home expansion in Delray Beach, Florida, and a residence with a shop in Arizona.</p></div>
+        <p class="section__note">See our <a href="../residential/">residential projects</a>.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>Our MEP design process</h2><p>The steps are the same whether we work with our own architects or yours.</p></div>
+        <ol class="steps steps--3"><li><strong>Kickoff</strong><span>We review the architectural plans, how the space will be used and the existing services.</span></li><li><strong>Loads and system selection</strong><span>Heating, cooling, electrical and plumbing loads are calculated and the systems are sized.</span></li><li><strong>Coordinated layouts</strong><span>Ducts, piping, panels and equipment are laid out against the architecture and structure.</span></li><li><strong>Stamped permit set</strong><span>A licensed engineer reviews, signs and seals the drawings and calculations.</span></li><li><strong>Plan review and construction</strong><span>We answer building department comments within the agreed scope and the contractor&#x27;s questions about the design.</span></li></ol>
+      </div>
+    </section>
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>We design the systems; your contractors install them</h2><p>MEP engineering is design work: drawings, calculations and specifications. Licensed mechanical, electrical and plumbing contractors install the systems from those drawings. During construction we stay available to answer their questions about the design.</p></div>
         
       </div>
     </section>
     <section class="section" aria-labelledby="rp-title">
       <div class="container">
-        <div class="section__head section__head--left"><h2 id="rp-title">Related projects</h2><p>Real mep engineering work by our licensed team. Client names, addresses and title blocks are removed from the drawings.</p></div>
+        <div class="section__head section__head--left"><h2 id="rp-title">Related projects</h2><p>A selection of real projects by our licensed team. Client names, addresses and title blocks are removed from the drawings.</p></div>
         <div class="projects">
           <article class="card project reveal" data-type="mep">
             <div class="project__img"><img src="../assets/projects/real/newport.webp" alt="HVAC layout plan for a retail store in Newport Beach, California" width="800" height="500" loading="lazy" /><span class="project__tag">MEP</span></div>
@@ -400,6 +474,10 @@
           <p>MEP stands for mechanical, electrical and plumbing, the building systems that heat, cool, power, light and supply water to a building.</p>
         </details>
         <details class="faq__item">
+          <summary>What is included in MEP design services?</summary>
+          <p>Mechanical, electrical and plumbing drawings, the load calculations behind them, equipment and panel schedules, and the energy code documents your jurisdiction requires, signed and sealed for permit.</p>
+        </details>
+        <details class="faq__item">
           <summary>What do you need to start an MEP project?</summary>
           <p>Architectural floor plans, project location, building use, existing system information, proposed equipment and your permit schedule. We&#x27;ll confirm which MEP disciplines and calculations are needed.</p>
         </details>
@@ -408,10 +486,32 @@
           <p>Most commercial projects and many residential projects require MEP drawings stamped by a licensed MEP engineer (PE). We provide stamped MEP drawings for permit in the states where we are licensed.</p>
         </details>
         <details class="faq__item">
+          <summary>Do you provide MEP design for commercial tenant improvements?</summary>
+          <p>Yes. Tenant improvements for retail, restaurants and offices are a large part of our MEP work. Send the architectural plans, landlord criteria and photos of the existing equipment to get started.</p>
+        </details>
+        <details class="faq__item">
           <summary>Can you coordinate MEP with my architect?</summary>
           <p>Yes. We regularly provide MEP coordination for outside architects, and we also offer architecture in-house.</p>
         </details>
+        <details class="faq__item">
+          <summary>Can you work from existing drawings or photos?</summary>
+          <p>Yes. Existing drawings, photos of panels and equipment nameplates, and a simple site survey are usually enough to start. If more information is needed, we tell you what to gather or arrange a site visit.</p>
+        </details>
+        <details class="faq__item">
+          <summary>What is MEP documentation?</summary>
+          <p>It is the set of drawings, schedules, calculations and notes that describe a building&#x27;s mechanical, electrical and plumbing systems for permit review and construction.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Do you install MEP systems?</summary>
+          <p>No. We design and engineer the systems and provide stamped drawings. Licensed contractors install them.</p>
+        </details>
         </div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-label="Related guides">
+      <div class="container">
+        <h2 class="related__title">Related guides</h2>
+        <div class="related"><a class="related__link" href="../guides/mep-drawings-tenant-improvement/">What MEP drawings does a commercial tenant improvement need?<span aria-hidden="true">→</span></a><a class="related__link" href="../guides/architect-engineer-or-drafter/">Architect, engineer or drafter: who do you need for your project?<span aria-hidden="true">→</span></a></div>
       </div>
     </section>
     <section class="section section--tight" aria-label="Related services">
@@ -424,7 +524,7 @@
       <div class="container cta__inner">
         <div>
           <h2>Get a quote from a licensed architect or engineer</h2>
-          <p>Send your plans and project location. We'll confirm licensing and reply with a proposal, usually within 48 hours.</p>
+          <p>Send your plans and project location. We'll confirm licensing and reply within one business day.</p>
         </div>
         <a href="../#contact" class="btn btn--light">Request a Quote</a>
       </div>
@@ -444,11 +544,11 @@
       </div>
       <div>
         <h3>Projects &amp; areas</h3>
-        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../glossary/">A&amp;E glossary</a>
+        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../guides/">Guides</a>
       </div>
       <div>
         <h3>Company</h3>
-        <a href="../#about">About us</a><a href="../#team">Our team</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
+        <a href="../about/">About us</a><a href="../about/#team">Our team</a><a href="../glossary/">A&amp;E glossary</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -457,6 +557,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.min.js" defer></script>
 </body>
 </html>

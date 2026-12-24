@@ -30,6 +30,7 @@
   <meta property="og:description" content="Custom home plans, home additions, ADU plans, remodeling, deck and foundation plans by a residential architect and structural engineer team." />
   <meta property="og:url" content="https://smash-engineering.com/residential/" />
   <meta property="og:image" content="https://smash-engineering.com/assets/og-image.png" />
+
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -43,7 +44,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.min.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -300,6 +301,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="../" class="header__logo" aria-label="Smash Engineering home">
@@ -323,8 +325,16 @@
         <a href="../residential/" class="nav__link active">Residential</a>
         <a href="../commercial/" class="nav__link">Commercial</a>
         <a href="../#projects" class="nav__link">Projects</a>
-        <a href="../#team" class="nav__link">Team</a>
         <a href="../service-areas/" class="nav__link">Service Areas</a>
+        <div class="nav__dd nav__dd--right">
+          <a href="../about/" class="nav__link nav__ddbtn" aria-haspopup="true">About <span aria-hidden="true">▾</span></a>
+          <div class="nav__menu">
+            <a href="../about/">About us</a>
+            <a href="../about/#team">Our team</a>
+            <a href="../guides/">Guides</a>
+            <a href="../glossary/">A&amp;E glossary</a>
+          </div>
+        </div>
         <a href="../#contact" class="nav__link nav__cta">Get a Quote</a>
       </nav>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -333,7 +343,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container page-hero__inner">
@@ -361,7 +371,7 @@
     </section>
     <section class="section" aria-labelledby="rp-title">
       <div class="container">
-        <div class="section__head section__head--left"><h2 id="rp-title">Related projects</h2><p>Real residential work by our licensed team. Client names, addresses and title blocks are removed from the drawings.</p></div>
+        <div class="section__head section__head--left"><h2 id="rp-title">Related projects</h2><p>A selection of real projects by our licensed team. Client names, addresses and title blocks are removed from the drawings.</p></div>
         <div class="projects">
           <article class="card project reveal" data-type="architecture">
             <div class="project__img"><img src="../assets/projects/real/sandiego.webp" alt="Four elevations of a two-story accessory dwelling unit in San Diego, California" width="800" height="500" loading="lazy" /><span class="project__tag">Architecture</span></div>
@@ -414,6 +424,12 @@
         </div>
       </div>
     </section>
+    <section class="section section--tight" aria-label="Related guides">
+      <div class="container">
+        <h2 class="related__title">Related guides</h2>
+        <div class="related"><a class="related__link" href="../guides/remove-load-bearing-wall/">Do I need a structural engineer to remove a load-bearing wall?<span aria-hidden="true">→</span></a><a class="related__link" href="../guides/adu-plans-and-permits/">ADU plans and permits: what to prepare before you call a designer<span aria-hidden="true">→</span></a><a class="related__link" href="../guides/permit-drawing-set/">What&#x27;s included in a permit drawing set for a house, addition or remodel?<span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
     <section class="section section--tight" aria-label="Related services">
       <div class="container">
         <h2 class="related__title">Related services</h2>
@@ -424,7 +440,7 @@
       <div class="container cta__inner">
         <div>
           <h2>Get a quote from a licensed architect or engineer</h2>
-          <p>Send your plans and project location. We'll confirm licensing and reply with a proposal, usually within 48 hours.</p>
+          <p>Send your plans and project location. We'll confirm licensing and reply within one business day.</p>
         </div>
         <a href="../#contact" class="btn btn--light">Request a Quote</a>
       </div>
@@ -444,11 +460,11 @@
       </div>
       <div>
         <h3>Projects &amp; areas</h3>
-        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../glossary/">A&amp;E glossary</a>
+        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../guides/">Guides</a>
       </div>
       <div>
         <h3>Company</h3>
-        <a href="../#about">About us</a><a href="../#team">Our team</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
+        <a href="../about/">About us</a><a href="../about/#team">Our team</a><a href="../glossary/">A&amp;E glossary</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -457,6 +473,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.min.js" defer></script>
 </body>
 </html>

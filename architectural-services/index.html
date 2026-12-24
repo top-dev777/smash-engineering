@@ -20,16 +20,17 @@
   </script>
   <!-- End Google Analytics -->
   <title>Architectural Design Services | Smash Engineering</title>
-  <meta name="description" content="Licensed, registered architects for floor plans, construction drawings and architect-stamped permit plans for residential and commercial projects." />
+  <meta name="description" content="Licensed architects for homes and commercial spaces: floor plans, permit sets and architect-stamped construction drawings, coordinated with structural and MEP." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://smash-engineering.com/architectural-services/" />
   <meta name="theme-color" content="#0f1f3a" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Smash Engineering" />
   <meta property="og:title" content="Architectural Design Services | Smash Engineering" />
-  <meta property="og:description" content="Licensed, registered architects for floor plans, construction drawings and architect-stamped permit plans for residential and commercial projects." />
+  <meta property="og:description" content="Licensed architects for homes and commercial spaces: floor plans, permit sets and architect-stamped construction drawings, coordinated with structural and MEP." />
   <meta property="og:url" content="https://smash-engineering.com/architectural-services/" />
   <meta property="og:image" content="https://smash-engineering.com/assets/og-image.png" />
+
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -43,7 +44,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.min.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +53,7 @@
       "@type": "Service",
       "name": "Architectural Design Services",
       "serviceType": "Architectural Design Services",
-      "description": "Licensed, registered architects for floor plans, construction drawings and architect-stamped permit plans for residential and commercial projects.",
+      "description": "Licensed architects for homes and commercial spaces: floor plans, permit sets and architect-stamped construction drawings, coordinated with structural and MEP.",
       "url": "https://smash-engineering.com/architectural-services/",
       "provider": {
         "@type": "ProfessionalService",
@@ -279,6 +280,38 @@
         },
         {
           "@type": "Question",
+          "name": "How does remote architectural design work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We meet by video call, share drawings online and work from your photos, measurements or existing plans. When a project needs a site visit or an as-built survey, we arrange one. The architect responsible for your project is licensed in your project's state."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work from my sketch or existing plans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A hand sketch, an old set of plans or a marked-up floor plan is a good starting point. We turn it into dimensioned drawings and tell you what else we need to confirm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you also provide the structural and MEP drawings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our structural and MEP engineers are in-house, so one team can deliver the architectural, structural and MEP sheets as a coordinated permit set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between permit drawings and construction documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Permit drawings show the building department that the project meets code. Construction documents add the details, schedules and specifications a contractor needs to price and build. For small projects one set often does both."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What is the difference between an architect and a drafter?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -290,7 +323,15 @@
           "name": "Can you review plans prepared by someone else?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We offer architectural plan review and can redraw, correct or complete existing plans so they are ready to be stamped and submitted."
+            "text": "Yes. We review existing plans and can redraw, correct or complete them. An architect only seals plans after reviewing them and taking responsibility for the design."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do architectural drawings cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the project type, size, how complete your information is and which disciplines are needed. Send us your project details for a free, fixed-price quote. We reply within one business day."
           }
         }
       ]
@@ -300,6 +341,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="../" class="header__logo" aria-label="Smash Engineering home">
@@ -323,8 +365,16 @@
         <a href="../residential/" class="nav__link">Residential</a>
         <a href="../commercial/" class="nav__link">Commercial</a>
         <a href="../#projects" class="nav__link">Projects</a>
-        <a href="../#team" class="nav__link">Team</a>
         <a href="../service-areas/" class="nav__link">Service Areas</a>
+        <div class="nav__dd nav__dd--right">
+          <a href="../about/" class="nav__link nav__ddbtn" aria-haspopup="true">About <span aria-hidden="true">▾</span></a>
+          <div class="nav__menu">
+            <a href="../about/">About us</a>
+            <a href="../about/#team">Our team</a>
+            <a href="../guides/">Guides</a>
+            <a href="../glossary/">A&amp;E glossary</a>
+          </div>
+        </div>
         <a href="../#contact" class="nav__link nav__cta">Get a Quote</a>
       </nav>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -333,14 +383,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container page-hero__inner">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span><span aria-current="page">Architectural Services</span></nav>
         <p class="eyebrow">Architectural services</p>
         <h1>Architectural design services by licensed architects</h1>
-        <p class="lead">Smash Engineering is an architecture firm and engineering firm in one. Our licensed architects design residential and commercial buildings and deliver architect-stamped, permit-ready construction drawings, from conceptual design through construction administration.</p>
+        <p class="lead">Smash Engineering is an architecture firm and an engineering firm in one. Our licensed architects design homes and commercial spaces and deliver permit-ready construction drawings, coordinated with our structural and MEP engineers from the first sketch through construction.</p>
         <div class="hero__actions">
           <a href="../#contact" class="btn btn--primary">Get a Free Quote</a>
           <a href="../#projects" class="btn btn--ghost">See Our Projects</a>
@@ -350,30 +400,54 @@
     <section class="section">
       <div class="container">
         <div class="section__head section__head--left"><h2>Architectural design from concept to construction documents</h2><p>Whether you need a full building design or a single set of drawings for a remodel, a registered architect leads your project and coordinates every discipline with our structural and MEP engineers.</p></div>
-        <div class="feature-cards"><article class="card feature-card"><h3>Conceptual &amp; schematic design</h3><p>Early layouts, massing studies and schematic design that test your program, budget and zoning before detailed drawings begin.</p></article><article class="card feature-card"><h3>Floor plans, site plans &amp; elevations</h3><p>Floor plan design, site plan design and building elevations that communicate the design clearly to owners, contractors and the building department.</p></article><article class="card feature-card"><h3>Construction documents</h3><p>Complete construction drawings and architectural blueprints with details, schedules and specifications, ready for bidding and permitting.</p></article><article class="card feature-card"><h3>Architect stamp &amp; seal</h3><p>Architect-stamped plans carrying the architect seal of an architect licensed in your project&#x27;s state, plus architectural stamping services for qualified drawings.</p></article><article class="card feature-card"><h3>Architectural remodeling &amp; renovation</h3><p>Building renovation design, architectural remodeling and space planning for existing homes, offices, retail and restaurants.</p></article><article class="card feature-card"><h3>As-built drawings</h3><p>As-built drawings and existing-condition surveys so renovation and addition projects start from accurate information.</p></article></div>
+        <div class="feature-cards feature-cards--3"><article class="card feature-card"><h3>Conceptual &amp; schematic design</h3><p>Conceptual design, early layouts and massing studies that test your program, budget and zoning before detailed drawings begin.</p></article><article class="card feature-card"><h3>Floor plans, site plans &amp; elevations</h3><p>Floor plan design, site plan design and building elevations that communicate the project clearly to owners, contractors and the building department.</p></article><article class="card feature-card"><h3>Construction documents</h3><p>Complete construction drawings, the architectural blueprints your contractor builds from, with details, schedules and specifications for bidding and permitting.</p></article><article class="card feature-card"><h3>Architect stamp &amp; seal</h3><p>Plans signed and sealed by an architect licensed in your project&#x27;s state. The architect seal goes on once the architect has reviewed the design and taken responsibility for it.</p></article><article class="card feature-card"><h3>Remodeling &amp; renovation</h3><p>Architectural remodeling, building renovation design and space planning for existing homes, offices, retail spaces and restaurants.</p></article><article class="card feature-card"><h3>As-built drawings</h3><p>As-built drawings and existing-condition surveys, so renovation and addition projects start from accurate information.</p></article></div>
       </div>
     </section>
     <section class="section section--alt">
       <div class="container">
-        <div class="section__head section__head--left"><h2>Residential and commercial architectural design</h2><p>We design custom homes, additions, ADUs, multifamily buildings, offices, retail, restaurants and other commercial spaces. Deliverables depend on the stage of your project: early design can include concept plans and elevations, and a permit package can include floor plans, roof plans, sections, elevations and the site and code information your building department needs.</p></div>
+        <div class="section__head section__head--left"><h2>What we design</h2><p>Our architects work on homes and commercial buildings of many kinds. These are the project types we see most, with examples from our own work.</p></div>
+        <div class="feature-cards feature-cards--3"><article class="card feature-card"><h3>Custom homes &amp; additions</h3><p>New single-family homes and additions, including residences in Highland Park, Illinois and Stafford, Connecticut, and a one-story home in Delray Beach, Florida expanded to three stories.</p></article><article class="card feature-card"><h3>ADUs &amp; garage conversions</h3><p>Detached and attached accessory dwelling units and garage conversions, such as a two-story ADU in San Diego, California and a garage-to-ADU conversion in Swampscott, Massachusetts.</p></article><article class="card feature-card"><h3>Multifamily &amp; townhomes</h3><p>Townhomes and small apartment buildings, such as a five-unit townhome building in Kennewick, Washington and a 10-unit building in Dunedin, Florida.</p></article><article class="card feature-card"><h3>Retail &amp; restaurants</h3><p>Shell buildings and tenant spaces for shops and food service, such as a 7,875 SF multi-tenant retail building in Lowry Crossing, Texas.</p></article><article class="card feature-card"><h3>Offices &amp; tenant improvements</h3><p>Commercial architectural design for leased space: new layouts with the life-safety, accessibility and code information a commercial permit needs.</p></article><article class="card feature-card"><h3>Renovations &amp; special projects</h3><p>Basement finishes, whole-house renovations and one-of-a-kind buildings, such as a barndominium in Ligonier, Pennsylvania.</p></article></div><p class="section__note">See more on our <a href="../residential/">residential</a> and <a href="../commercial/">commercial</a> pages.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>What&#x27;s in an architectural permit set</h2><p>A permit set shows the building department what exists, what you plan to build and how it meets code. Depending on the project, the architectural sheets include:</p></div>
+        <ul class="checklist"><li>Cover sheet with project data, code summary and sheet index</li><li>Site plan with property lines, setbacks and the proposed work</li><li>Existing and demolition plans for renovations</li><li>Dimensioned floor plans</li><li>Roof plan</li><li>Exterior elevations</li><li>Building and wall sections</li><li>Door, window and finish schedules</li><li>Construction details and general notes</li><li>Accessibility and egress plans for commercial spaces</li></ul><p class="section__note">The exact sheets depend on your building department and the scope of work. We check the department's submittal checklist before we start drawing.</p>
+      </div>
+    </section>
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>How working with our architects works</h2><p>Most of our projects are designed remotely, with a licensed architect responsible for the work in your project&#x27;s state.</p></div>
+        <ol class="steps steps--3"><li><strong>Tell us about the project</strong><span>Send the address, photos, any existing plans and what you want to build or change.</span></li><li><strong>Get a clear proposal</strong><span>We confirm licensing in your state and send the scope, deliverables, schedule and a fixed price.</span></li><li><strong>Document what&#x27;s there</strong><span>For renovations we work from your measurements, photos or existing drawings, and arrange a site visit or as-built survey when the project needs one.</span></li><li><strong>Design together</strong><span>You review layout options and elevations, and we refine the design with your feedback.</span></li><li><strong>Permit drawings</strong><span>The architect completes the drawing set, coordinated with our structural and MEP engineers, then signs and seals it.</span></li><li><strong>Plan check and construction</strong><span>We answer building department comments within the agreed scope and can support your contractor with RFIs and submittal reviews.</span></li></ol>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>Architecture, structural and MEP in one team</h2><p>Most permit sets need more than architectural sheets. Because our structural and MEP engineers work alongside our architects, framing, foundations, HVAC, electrical and plumbing are designed against the same plans, and you manage one contract instead of three.</p></div>
+        <p class="section__note">Related services: <a href="../structural-engineering/">structural engineering</a>, <a href="../mep-engineering/">MEP engineering</a>, <a href="../permit-drawings/">permit drawings</a> and <a href="../pe-stamping/">PE stamping</a>.</p>
+      </div>
+    </section>
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head section__head--left"><h2>When you need an architect&#x27;s stamp</h2><p>State law decides when plans must be sealed by a licensed architect. Commercial buildings, multifamily housing and changes of occupancy usually require it. Many states exempt some single-family homes and small buildings, but a building department can still ask for stamped drawings.</p><p>Our architectural stamping services start with an architectural plan review. If someone else prepared the drawings, the architect reviews them and redraws or corrects what is needed before deciding whether they can be sealed under that state&#x27;s rules. Tell us your project and location and we&#x27;ll confirm what applies before you pay for design.</p></div>
         
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="section__head section__head--left"><h2>Construction documentation and design-build support</h2><p>Contractors and developers rely on us for construction design services from preconstruction design through construction plan review. We support design-build services teams with fast, accurate contractor drawings.</p></div>
+        <div class="section__head section__head--left"><h2>Construction documentation and design-build support</h2><p>Contractors and developers use our drawings to price, permit and build. Our construction design services cover contractor drawings for bidding and permits, and a construction plan review before the set goes to the building department. For builders who offer design-build services, we work as the design side of the team: we join early for preconstruction design, keep drawings moving at the pace of the schedule and stay available for questions from the field.</p></div>
         
       </div>
     </section>
     <section class="section section--alt">
       <div class="container">
-        <div class="section__head section__head--left"><h2>Architectural drafting, CAD and BIM</h2><p>Our architectural drafting services cover 2D architectural drafting in AutoCAD and 3D architectural modeling in Revit. BIM services keep architecture, structure and MEP coordinated in one model, which means fewer conflicts on site.</p></div>
-        <ul class="checklist"><li>2D drafting in AutoCAD</li><li>3D modeling in Revit</li><li>BIM coordination with structure and MEP</li><li>As-built and existing-condition drawings</li></ul>
+        <div class="section__head section__head--left"><h2>Architectural drafting, CAD and BIM</h2><p>Our architectural drafting services cover 2D architectural drafting in AutoCAD and 3D architectural modeling in Revit. On larger projects, our BIM services keep architecture, structure and MEP in one coordinated model, which means fewer conflicts on site.</p></div>
+        <ul class="checklist"><li>Permit and construction drawing sets</li><li>Hand sketches and older plans redrawn in CAD</li><li>BIM coordination with structure and MEP</li><li>As-built and existing-condition drawings</li></ul>
       </div>
     </section>
     <section class="section" aria-labelledby="rp-title">
       <div class="container">
-        <div class="section__head section__head--left"><h2 id="rp-title">Related projects</h2><p>Real architectural services work by our licensed team. Client names, addresses and title blocks are removed from the drawings.</p></div>
+        <div class="section__head section__head--left"><h2 id="rp-title">Related projects</h2><p>A selection of real projects by our licensed team. Client names, addresses and title blocks are removed from the drawings.</p></div>
         <div class="projects">
           <article class="card project reveal" data-type="architecture structural">
             <div class="project__img"><img src="../assets/projects/real/ligonier.webp" alt="Exterior elevations of a two-story barndominium in Ligonier, Pennsylvania" width="800" height="500" loading="lazy" /><span class="project__tag">Architecture · Structural</span></div>
@@ -416,14 +490,40 @@
           <p>The site address, approximate dimensions, photos, any existing plans, your preferred layout and how the building will be used. We&#x27;ll identify the drawings and any other consultants your project needs.</p>
         </details>
         <details class="faq__item">
+          <summary>How does remote architectural design work?</summary>
+          <p>We meet by video call, share drawings online and work from your photos, measurements or existing plans. When a project needs a site visit or an as-built survey, we arrange one. The architect responsible for your project is licensed in your project&#x27;s state.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Can you work from my sketch or existing plans?</summary>
+          <p>Yes. A hand sketch, an old set of plans or a marked-up floor plan is a good starting point. We turn it into dimensioned drawings and tell you what else we need to confirm.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Do you also provide the structural and MEP drawings?</summary>
+          <p>Yes. Our structural and MEP engineers are in-house, so one team can deliver the architectural, structural and MEP sheets as a coordinated permit set.</p>
+        </details>
+        <details class="faq__item">
+          <summary>What is the difference between permit drawings and construction documents?</summary>
+          <p>Permit drawings show the building department that the project meets code. Construction documents add the details, schedules and specifications a contractor needs to price and build. For small projects one set often does both.</p>
+        </details>
+        <details class="faq__item">
           <summary>What is the difference between an architect and a drafter?</summary>
           <p>A drafter prepares drawings; a licensed (registered) architect is legally responsible for the design and can stamp and seal plans for permit. Our architectural drafting is always reviewed by a licensed architect.</p>
         </details>
         <details class="faq__item">
           <summary>Can you review plans prepared by someone else?</summary>
-          <p>Yes. We offer architectural plan review and can redraw, correct or complete existing plans so they are ready to be stamped and submitted.</p>
+          <p>Yes. We review existing plans and can redraw, correct or complete them. An architect only seals plans after reviewing them and taking responsibility for the design.</p>
+        </details>
+        <details class="faq__item">
+          <summary>How much do architectural drawings cost?</summary>
+          <p>It depends on the project type, size, how complete your information is and which disciplines are needed. Send us your project details for a free, fixed-price quote. We reply within one business day.</p>
         </details>
         </div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-label="Related guides">
+      <div class="container">
+        <h2 class="related__title">Related guides</h2>
+        <div class="related"><a class="related__link" href="../guides/architect-engineer-or-drafter/">Architect, engineer or drafter: who do you need for your project?<span aria-hidden="true">→</span></a><a class="related__link" href="../guides/adu-plans-and-permits/">ADU plans and permits: what to prepare before you call a designer<span aria-hidden="true">→</span></a><a class="related__link" href="../guides/permit-drawing-set/">What&#x27;s included in a permit drawing set for a house, addition or remodel?<span aria-hidden="true">→</span></a></div>
       </div>
     </section>
     <section class="section section--tight" aria-label="Related services">
@@ -436,7 +536,7 @@
       <div class="container cta__inner">
         <div>
           <h2>Get a quote from a licensed architect or engineer</h2>
-          <p>Send your plans and project location. We'll confirm licensing and reply with a proposal, usually within 48 hours.</p>
+          <p>Send your plans and project location. We'll confirm licensing and reply within one business day.</p>
         </div>
         <a href="../#contact" class="btn btn--light">Request a Quote</a>
       </div>
@@ -456,11 +556,11 @@
       </div>
       <div>
         <h3>Projects &amp; areas</h3>
-        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../glossary/">A&amp;E glossary</a>
+        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../guides/">Guides</a>
       </div>
       <div>
         <h3>Company</h3>
-        <a href="../#about">About us</a><a href="../#team">Our team</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
+        <a href="../about/">About us</a><a href="../about/#team">Our team</a><a href="../glossary/">A&amp;E glossary</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -469,6 +569,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.min.js" defer></script>
 </body>
 </html>

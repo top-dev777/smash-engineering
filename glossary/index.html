@@ -30,6 +30,7 @@
   <meta property="og:description" content="Plain-English definitions of PE, SE, RA, MEP, HVAC, ADU, TI, BIM, IBC, IRC, IECC, NEC, ADA, stamped drawings and permit-ready plans." />
   <meta property="og:url" content="https://smash-engineering.com/glossary/" />
   <meta property="og:image" content="https://smash-engineering.com/assets/og-image.png" />
+
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -43,7 +44,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.min.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -197,6 +198,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="../" class="header__logo" aria-label="Smash Engineering home">
@@ -220,8 +222,16 @@
         <a href="../residential/" class="nav__link">Residential</a>
         <a href="../commercial/" class="nav__link">Commercial</a>
         <a href="../#projects" class="nav__link">Projects</a>
-        <a href="../#team" class="nav__link">Team</a>
         <a href="../service-areas/" class="nav__link">Service Areas</a>
+        <div class="nav__dd nav__dd--right">
+          <a href="../about/" class="nav__link nav__ddbtn active" aria-haspopup="true">About <span aria-hidden="true">▾</span></a>
+          <div class="nav__menu">
+            <a href="../about/">About us</a>
+            <a href="../about/#team">Our team</a>
+            <a href="../guides/">Guides</a>
+            <a href="../glossary/">A&amp;E glossary</a>
+          </div>
+        </div>
         <a href="../#contact" class="nav__link nav__cta">Get a Quote</a>
       </nav>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -230,7 +240,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container page-hero__inner">
@@ -246,7 +256,7 @@
     </section>
     <section class="section">
       <div class="container">
-        <div class="table-wrap"><table class="glossary"><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">PE / P.E.</th><td>Professional Engineer: an engineer licensed by a state board who can stamp and seal engineering drawings.</td></tr><tr><th scope="row">SE / S.E.</th><td>Structural Engineer: a licensed structural engineer, required in some states for certain buildings.</td></tr><tr><th scope="row">RA</th><td>Registered Architect: an architect licensed by a state board who can stamp and seal architectural plans.</td></tr><tr><th scope="row">A&amp;E</th><td>Architecture and Engineering: firms like ours that provide both services.</td></tr><tr><th scope="row">AEC</th><td>Architecture, Engineering and Construction: the industry as a whole.</td></tr><tr><th scope="row">MEP</th><td>Mechanical, Electrical and Plumbing: the building systems designed by MEP engineers.</td></tr><tr><th scope="row">HVAC</th><td>Heating, Ventilation and Air Conditioning.</td></tr><tr><th scope="row">ADU</th><td>Accessory Dwelling Unit: a secondary home on the same lot, such as a backyard cottage or garage conversion.</td></tr><tr><th scope="row">TI</th><td>Tenant Improvement: interior build-out of commercial space for a tenant.</td></tr><tr><th scope="row">CAD</th><td>Computer-Aided Design: software such as AutoCAD used for 2D drafting.</td></tr><tr><th scope="row">BIM</th><td>Building Information Modeling: 3D models (for example in Revit) shared by architects and engineers.</td></tr><tr><th scope="row">IBC</th><td>International Building Code: the model code adopted by most states for commercial buildings.</td></tr><tr><th scope="row">IRC</th><td>International Residential Code: the model code for one- and two-family homes and townhouses.</td></tr><tr><th scope="row">IECC</th><td>International Energy Conservation Code: energy code for building envelopes and systems.</td></tr><tr><th scope="row">NEC</th><td>National Electrical Code (NFPA 70): the standard for electrical design and installation.</td></tr><tr><th scope="row">ADA</th><td>Americans with Disabilities Act: federal accessibility requirements for public and commercial buildings.</td></tr><tr><th scope="row">ASCE 7</th><td>The standard that defines design loads (wind, snow, seismic) used in structural engineering.</td></tr><tr><th scope="row">Title 24</th><td>California&#x27;s building energy efficiency standards, requiring Title 24 calculations for permits.</td></tr><tr><th scope="row">Manual J / D / S</th><td>ACCA methods for residential HVAC load calculations (J), duct design (D) and equipment selection (S).</td></tr><tr><th scope="row">Stamped / sealed drawings</th><td>Plans signed and sealed by a licensed architect or engineer, taking professional responsibility for the design.</td></tr><tr><th scope="row">Permit-ready plans</th><td>A complete set of drawings, calculations and code analysis ready for building department review.</td></tr><tr><th scope="row">As-built drawings</th><td>Drawings that document a building as it actually exists.</td></tr><tr><th scope="row">Plan check corrections</th><td>Comments from a building department reviewer that must be resolved before a permit is issued.</td></tr><tr><th scope="row">Change of occupancy</th><td>A change in a building&#x27;s use (for example, retail to restaurant) that triggers code review and permit drawings.</td></tr></tbody></table></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Glossary of architecture and engineering terms"><table class="glossary"><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">PE / P.E.</th><td>Professional Engineer: an engineer licensed by a state board who can stamp and seal engineering drawings.</td></tr><tr><th scope="row">SE / S.E.</th><td>Structural Engineer: a licensed structural engineer, required in some states for certain buildings.</td></tr><tr><th scope="row">RA</th><td>Registered Architect: an architect licensed by a state board who can stamp and seal architectural plans.</td></tr><tr><th scope="row">A&amp;E</th><td>Architecture and Engineering: firms like ours that provide both services.</td></tr><tr><th scope="row">AEC</th><td>Architecture, Engineering and Construction: the industry as a whole.</td></tr><tr><th scope="row">MEP</th><td>Mechanical, Electrical and Plumbing: the building systems designed by MEP engineers.</td></tr><tr><th scope="row">HVAC</th><td>Heating, Ventilation and Air Conditioning.</td></tr><tr><th scope="row">ADU</th><td>Accessory Dwelling Unit: a secondary home on the same lot, such as a backyard cottage or garage conversion.</td></tr><tr><th scope="row">TI</th><td>Tenant Improvement: interior build-out of commercial space for a tenant.</td></tr><tr><th scope="row">CAD</th><td>Computer-Aided Design: software such as AutoCAD used for 2D drafting.</td></tr><tr><th scope="row">BIM</th><td>Building Information Modeling: 3D models (for example in Revit) shared by architects and engineers.</td></tr><tr><th scope="row">IBC</th><td>International Building Code: the model code adopted by most states for commercial buildings.</td></tr><tr><th scope="row">IRC</th><td>International Residential Code: the model code for one- and two-family homes and townhouses.</td></tr><tr><th scope="row">IECC</th><td>International Energy Conservation Code: energy code for building envelopes and systems.</td></tr><tr><th scope="row">NEC</th><td>National Electrical Code (NFPA 70): the standard for electrical design and installation.</td></tr><tr><th scope="row">ADA</th><td>Americans with Disabilities Act: federal accessibility requirements for public and commercial buildings.</td></tr><tr><th scope="row">ASCE 7</th><td>The standard that defines design loads (wind, snow, seismic) used in structural engineering.</td></tr><tr><th scope="row">Title 24</th><td>California&#x27;s building energy efficiency standards, requiring Title 24 calculations for permits.</td></tr><tr><th scope="row">Manual J / D / S</th><td>ACCA methods for residential HVAC load calculations (J), duct design (D) and equipment selection (S).</td></tr><tr><th scope="row">Stamped / sealed drawings</th><td>Plans signed and sealed by a licensed architect or engineer, taking professional responsibility for the design.</td></tr><tr><th scope="row">Permit-ready plans</th><td>A complete set of drawings, calculations and code analysis ready for building department review.</td></tr><tr><th scope="row">As-built drawings</th><td>Drawings that document a building as it actually exists.</td></tr><tr><th scope="row">Plan check corrections</th><td>Comments from a building department reviewer that must be resolved before a permit is issued.</td></tr><tr><th scope="row">Change of occupancy</th><td>A change in a building&#x27;s use (for example, retail to restaurant) that triggers code review and permit drawings.</td></tr></tbody></table></div>
       </div>
     </section>
     <section class="section section--tight" aria-label="Related services">
@@ -259,7 +269,7 @@
       <div class="container cta__inner">
         <div>
           <h2>Get a quote from a licensed architect or engineer</h2>
-          <p>Send your plans and project location. We'll confirm licensing and reply with a proposal, usually within 48 hours.</p>
+          <p>Send your plans and project location. We'll confirm licensing and reply within one business day.</p>
         </div>
         <a href="../#contact" class="btn btn--light">Request a Quote</a>
       </div>
@@ -279,11 +289,11 @@
       </div>
       <div>
         <h3>Projects &amp; areas</h3>
-        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../glossary/">A&amp;E glossary</a>
+        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../guides/">Guides</a>
       </div>
       <div>
         <h3>Company</h3>
-        <a href="../#about">About us</a><a href="../#team">Our team</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
+        <a href="../about/">About us</a><a href="../about/#team">Our team</a><a href="../glossary/">A&amp;E glossary</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -292,6 +302,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.min.js" defer></script>
 </body>
 </html>

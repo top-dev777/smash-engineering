@@ -3,6 +3,9 @@
    All text content (states, projects, team, FAQ) lives in
    index.html so Google and Bing can read it directly.
    This file only adds interactivity and decoration.
+   =========================================================
+   NOTE: pages load js/main.min.js. After editing this file, copy it over
+   js/main.min.js (cp js/main.js js/main.min.js) so the change goes live.
    ========================================================= */
 document.documentElement.classList.add("js");
 
@@ -216,6 +219,8 @@ function initReviews() {
   if (!root || root.closest("[hidden]")) return;
   const track = root.querySelector(".reviews");
   const cards = [...track.children];
+  // tell screen readers which slide they are on
+  cards.forEach((c, i) => { if (!c.hasAttribute("aria-label")) c.setAttribute("aria-label", `Review ${i + 1} of ${cards.length}`); });
   const prev = root.querySelector(".reviews-slider__btn--prev");
   const next = root.querySelector(".reviews-slider__btn--next");
   const dotsBox = root.querySelector(".reviews-slider__dots");
@@ -259,3 +264,34 @@ function initReviews() {
   build(); start();
 }
 document.addEventListener("DOMContentLoaded", initReviews);
+
+/* ==================== ANALYTICS: CLICK TRACKING ==================== */
+// Sends anonymous click events to Google Analytics (no personal details are included):
+//   email_click         a visitor clicked the email address
+//   quote_button_click  a visitor clicked a "Get a quote" button or link
+//   profile_click       a visitor clicked LinkedIn, Houzz or Archinect
+// See them in Google Analytics under Reports > Engagement > Events.
+function initTracking() {
+  const send = (name, params) => { if (typeof window.gtag === "function") window.gtag("event", name, params); };
+  const where = el => {
+    if (el.closest("header")) return "header";
+    if (el.closest("footer")) return "footer";
+    if (el.closest(".cta")) return "cta_band";
+    if (el.closest(".hero, .page-hero")) return "hero";
+    if (el.closest("aside")) return "sidebar";
+    const sec = el.closest("section[id]");
+    return sec ? sec.id : "content";
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (href.startsWith("mailto:")) return send("email_click", { link_location: where(a) });
+    if (/#contact$/.test(href)) {
+      return send("quote_button_click", { link_text: a.textContent.trim().slice(0, 40), link_location: where(a) });
+    }
+    const m = href.match(/linkedin\.com|houzz\.com|archinect\.com/);
+    if (m) send("profile_click", { profile: m[0].split(".")[0], link_location: where(a) });
+  });
+}
+document.addEventListener("DOMContentLoaded", initTracking);

@@ -30,6 +30,7 @@
   <meta property="og:description" content="How Smash Engineering collects, uses and protects information submitted through our website and quote form, and how we use analytics." />
   <meta property="og:url" content="https://smash-engineering.com/privacy-policy/" />
   <meta property="og:image" content="https://smash-engineering.com/assets/og-image.png" />
+
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -43,7 +44,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.min.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,6 +76,7 @@
   </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="../" class="header__logo" aria-label="Smash Engineering home">
@@ -98,8 +100,16 @@
         <a href="../residential/" class="nav__link">Residential</a>
         <a href="../commercial/" class="nav__link">Commercial</a>
         <a href="../#projects" class="nav__link">Projects</a>
-        <a href="../#team" class="nav__link">Team</a>
         <a href="../service-areas/" class="nav__link">Service Areas</a>
+        <div class="nav__dd nav__dd--right">
+          <a href="../about/" class="nav__link nav__ddbtn" aria-haspopup="true">About <span aria-hidden="true">▾</span></a>
+          <div class="nav__menu">
+            <a href="../about/">About us</a>
+            <a href="../about/#team">Our team</a>
+            <a href="../guides/">Guides</a>
+            <a href="../glossary/">A&amp;E glossary</a>
+          </div>
+        </div>
         <a href="../#contact" class="nav__link nav__cta">Get a Quote</a>
       </nav>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -108,14 +118,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container page-hero__inner">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span><span aria-current="page">Privacy Policy</span></nav>
         <p class="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
-        <p class="lead">Last updated: December 18, 2026. This policy explains what information we collect through smash-engineering.com, how we use it and the choices you have.</p>
+        <p class="lead">Last updated: December 24, 2026. This policy explains what information we collect through smash-engineering.com, how we use it and the choices you have.</p>
         <div class="hero__actions">
           <a href="../#contact" class="btn btn--primary">Get a Free Quote</a>
           <a href="../#projects" class="btn btn--ghost">See Our Projects</a>
@@ -123,7 +133,7 @@
       </div>
     </section>
     <section class="section">
-      <div class="container legal"><h2>Who we are</h2><p>Smash Engineering provides architectural, structural and MEP engineering services. In this policy, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; refer to Smash Engineering, and &quot;site&quot; refers to smash-engineering.com.</p><h2>Information you give us</h2><p>When you submit our quote request form, we receive the details you enter: your name, company, email address, phone number, project state, the service you need and your project description. The form is delivered to our business email through Web3Forms, a form-processing service.</p><h2>How we use your information</h2><p>We use the information you send us only to respond to your request, prepare proposals, provide our services and communicate with you about your project. We do not sell, rent or trade your personal information.</p><h2>Analytics and cookies</h2><p>We use Google Analytics to understand how visitors use our site, for example which pages are viewed, how visitors found us and whether a quote request was sent. These tools use cookies and similar technologies and collect information such as your browser type, device, approximate location (city or region) and pages visited. Quote form contents such as your name, email and project description are not sent to Google Analytics. You can block or delete cookies in your browser settings, or install the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout).</p><h2>Service providers</h2><p>We rely on trusted providers to run this site and our communications, including our website host (Render), form delivery (Web3Forms), email hosting (Zoho Mail) and analytics (Google). They process information on our behalf and under their own privacy policies.</p><h2>How long we keep information</h2><p>We keep project inquiries and related correspondence for as long as needed to respond, provide services, keep business records and meet legal or professional obligations.</p><h2>Security</h2><p>We take reasonable measures to protect the information we receive. No website or email transmission is completely secure, so please do not include sensitive personal information, such as financial account numbers, or confidential project documents in the quote form. Ask us for a secure file-sharing link for drawings.</p><h2>Your choices and rights</h2><p>You may ask us to access, correct or delete the personal information you have sent us. Depending on where you live, for example in California, you may have additional privacy rights. To make a request, or for any other privacy question, email kevin@smash-engineering.com. We will respond as required by applicable law.</p><h2>Children&#x27;s privacy</h2><p>Our site and services are intended for businesses and adults. We do not knowingly collect personal information from children under 13.</p><h2>Changes to this policy</h2><p>We may update this policy from time to time. The date at the top of this page shows when it was last changed.</p><p>Questions about this policy? Email <a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>.</p></div>
+      <div class="container legal"><h2>Who we are</h2><p>Smash Engineering provides architectural, structural and MEP engineering services. In this policy, &quot;we&quot;, &quot;us&quot; and &quot;our&quot; refer to Smash Engineering, and &quot;site&quot; refers to smash-engineering.com.</p><h2>Information you give us</h2><p>When you submit our quote request form, we receive the details you enter: your name, company, email address, phone number, project state, the service you need and your project description. The form is delivered to our business email through Web3Forms, a form-processing service.</p><h2>How we use your information</h2><p>We use the information you send us only to respond to your request, prepare proposals, provide our services and communicate with you about your project. We do not sell, rent or trade your personal information.</p><h2>Analytics and cookies</h2><p>We use Google Analytics to understand how visitors use our site, for example which pages are viewed, which buttons and links are clicked, how visitors found us and whether a quote request was sent. These tools use cookies and similar technologies and collect information such as your browser type, device, approximate location (city or region) and pages visited. Quote form contents such as your name, email and project description are not sent to Google Analytics. You can block or delete cookies in your browser settings, or install the Google Analytics opt-out browser add-on (tools.google.com/dlpage/gaoptout).</p><h2>Service providers</h2><p>We rely on trusted providers to run this site and our communications, including our website host (Render), form delivery (Web3Forms), email hosting (Zoho Mail) and analytics (Google). They process information on our behalf and under their own privacy policies.</p><h2>How long we keep information</h2><p>We keep project inquiries and related correspondence for as long as needed to respond, provide services, keep business records and meet legal or professional obligations.</p><h2>Security</h2><p>We take reasonable measures to protect the information we receive. No website or email transmission is completely secure, so please do not include sensitive personal information, such as financial account numbers, or confidential project documents in the quote form. Ask us for a secure file-sharing link for drawings.</p><h2>Your choices and rights</h2><p>You may ask us to access, correct or delete the personal information you have sent us. Depending on where you live, for example in California, you may have additional privacy rights. To make a request, or for any other privacy question, email kevin@smash-engineering.com. We will respond as required by applicable law.</p><h2>Children&#x27;s privacy</h2><p>Our site and services are intended for businesses and adults. We do not knowingly collect personal information from children under 13.</p><h2>Changes to this policy</h2><p>We may update this policy from time to time. The date at the top of this page shows when it was last changed.</p><p>Questions about this policy? Email <a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>.</p></div>
     </section>
   </main>
 
@@ -140,11 +150,11 @@
       </div>
       <div>
         <h3>Projects &amp; areas</h3>
-        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../glossary/">A&amp;E glossary</a>
+        <a href="../residential/">Residential projects</a><a href="../commercial/">Commercial projects</a><a href="../#projects">Featured projects</a><a href="../service-areas/">Service areas</a><a href="../guides/">Guides</a>
       </div>
       <div>
         <h3>Company</h3>
-        <a href="../#about">About us</a><a href="../#team">Our team</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
+        <a href="../about/">About us</a><a href="../about/#team">Our team</a><a href="../glossary/">A&amp;E glossary</a><a href="../#faq">FAQ</a><a href="../#contact">Get a quote</a><a href="mailto:kevin@smash-engineering.com">kevin@smash-engineering.com</a>
       </div>
     </div>
     <div class="container footer__bottom">
@@ -153,6 +163,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js" defer></script>
+  <script src="../js/main.min.js" defer></script>
 </body>
 </html>
